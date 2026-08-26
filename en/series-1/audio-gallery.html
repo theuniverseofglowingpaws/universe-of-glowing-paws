@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Audiobook Gallery | The Universe of Glowing Paws</title>
+
+  <link
+    rel="stylesheet"
+    href="../../styles/audiobooks.css">
+</head>
+
+<body class="audio-gallery-page">
+
+  <!-- MENU BUTTON -->
+
+  <a
+    href="../home.html"
+    class="menu-button"
+    aria-label="Return to the main menu">
+
+    <img
+      src="../../assets/images/icons/menu.gif"
+      alt="Menu">
+
+  </a>
+
+
+  <!-- MAIN AUDIOBOOK GALLERY -->
+
+  <main class="audio-gallery-container">
+
+    <!-- LARGE LEFT CAROUSEL BUTTON -->
+
+    <button
+      type="button"
+      class="carousel-nav-left carousel-button"
+      id="previousAudiobookButton"
+      aria-label="Previous audiobook">
+
+      <img
+        src="../../assets/images/icons/back-big.gif"
+        alt=""
+        class="big-nav-btn">
+
+    </button>
+
+
+    <!-- LARGE RIGHT CAROUSEL BUTTON -->
+
+    <button
+      type="button"
+      class="carousel-nav-right carousel-button"
+      id="nextAudiobookButton"
+      aria-label="Next audiobook">
+
+      <img
+        src="../../assets/images/icons/next-big.gif"
+        alt=""
+        class="big-nav-btn">
+
+    </button>
+
+
+    <!-- BOOK CAROUSEL -->
+
+    <section
+      class="book-carousel"
+      aria-label="Audiobook collection">
+
+      <!-- LEFT BOOK -->
+
+      <img
+        id="leftAudiobookCover"
+        src=""
+        alt=""
+        class="side-book left-book">
+
+
+      <!-- CENTER BOOK -->
+
+      <img
+        id="mainAudiobookCover"
+        src=""
+        alt=""
+        class="main-book">
+
+
+      <!-- RIGHT BOOK -->
+
+      <img
+        id="rightAudiobookCover"
+        src=""
+        alt=""
+        class="side-book right-book">
+
+    </section>
+
+
+    <!-- AUDIO CONTROLS -->
+
+    <div class="audio-controls">
+
+      <!-- MEDITATION -->
+
+      <button
+        type="button"
+        class="audio-icon-button"
+        id="meditationButton"
+        aria-label="Open the corresponding meditation">
+
+        <img
+          src="../../assets/images/icons/meditation.gif"
+          alt="Meditation"
+          class="meditation-btn">
+
+      </button>
+
+
+      <!-- PLAY -->
+
+      <button
+        type="button"
+        class="audio-icon-button"
+        id="playButton"
+        aria-label="Play audiobook sample">
+
+        <img
+          src="../../assets/images/icons/play.gif"
+          alt="Play"
+          class="main-audio-btn">
+
+      </button>
+
+
+      <!-- STOP -->
+
+      <button
+        type="button"
+        class="audio-icon-button"
+        id="stopButton"
+        aria-label="Stop audiobook sample">
+
+        <img
+          src="../../assets/images/icons/stop.gif"
+          alt="Stop"
+          class="main-audio-btn">
+
+      </button>
+
+
+      <!-- BOOK SPREAD PAGE -->
+
+      <button
+        type="button"
+        class="audio-icon-button"
+        id="bookButton"
+        aria-label="Open the selected book">
+
+        <img
+          src="../../assets/images/icons/books.gif"
+          alt="Open book"
+          class="books-btn">
+
+      </button>
+
+    </div>
+
+
+    <!-- SOUND CONTROLS -->
+
+    <div class="sound-controls">
+
+      <button
+        type="button"
+        class="sound-icon-button"
+        id="soundOnButton"
+        aria-label="Turn sound on">
+
+        <img
+          src="../../assets/images/icons/sound-on.gif"
+          alt="Sound on"
+          class="sound-on-btn">
+
+      </button>
+
+
+      <button
+        type="button"
+        class="sound-icon-button"
+        id="muteButton"
+        aria-label="Mute audio">
+
+        <img
+          src="../../assets/images/icons/sound-off.gif"
+          alt="Mute"
+          class="sound-off-btn">
+
+      </button>
+
+    </div>
+
+
+    <!-- HIDDEN AUDIO PLAYER -->
+
+    <audio
+      id="audiobookPlayer"
+      preload="metadata">
+
+      Your browser does not support audio playback.
+
+    </audio>
+
+  </main>
+
+
+  <script>
+    const audiobooks = [
+      {
+        title: "The Secret Glow",
+        cover: "../../assets/images/books/secret-garden.jpg",
+        audio: "../../assets/music/books/book-1-1.mp3",
+        bookPage: "secret-garden-book.html"
+      },
+
+      {
+        title: "Luna's Brave Dreams",
+        cover: "../../assets/images/books/brave-dreams.jpg",
+        audio: "../../assets/music/books/book-2-1.mp3",
+        bookPage: "brave-dreams-book.html"
+      },
+
+      {
+        title: "Velcro's Thankful Mistake",
+        cover: "../../assets/images/books/thankful-mistake.jpg",
+        audio: "../../assets/music/books/book-3-1.mp3",
+        bookPage: "thankful-mistake-book.html"
+      },
+
+      {
+        title: "Velcro's Same Heart Walk",
+        cover: "../../assets/images/books/same-hearts.jpg",
+        audio: "../../assets/music/books/book-4-1.mp3",
+        bookPage: "same-hearts-book.html"
+      }
+    ];
+
+
+    /*
+      Read the selected book from the URL.
+
+      Example:
+      audio-gallery.html?book=1
+      audio-gallery.html?book=2
+    */
+
+    const urlParameters =
+      new URLSearchParams(window.location.search);
+
+    const requestedBook =
+      Number(urlParameters.get("book"));
+
+
+    let currentAudiobookIndex =
+      Number.isInteger(requestedBook) &&
+      requestedBook >= 1 &&
+      requestedBook <= audiobooks.length
+        ? requestedBook - 1
+        : 0;
+
+
+    const leftAudiobookCover =
+      document.getElementById("leftAudiobookCover");
+
+    const mainAudiobookCover =
+      document.getElementById("mainAudiobookCover");
+
+    const rightAudiobookCover =
+      document.getElementById("rightAudiobookCover");
+
+    const audiobookPlayer =
+      document.getElementById("audiobookPlayer");
+
+    const previousAudiobookButton =
+      document.getElementById("previousAudiobookButton");
+
+    const nextAudiobookButton =
+      document.getElementById("nextAudiobookButton");
+
+    const playButton =
+      document.getElementById("playButton");
+
+    const stopButton =
+      document.getElementById("stopButton");
+
+    const soundOnButton =
+      document.getElementById("soundOnButton");
+
+    const muteButton =
+      document.getElementById("muteButton");
+
+    const meditationButton =
+      document.getElementById("meditationButton");
+
+    const bookButton =
+      document.getElementById("bookButton");
+
+
+    function getPreviousIndex() {
+      return (
+        currentAudiobookIndex - 1 + audiobooks.length
+      ) % audiobooks.length;
+    }
+
+
+    function getNextIndex() {
+      return (
+        currentAudiobookIndex + 1
+      ) % audiobooks.length;
+    }
+
+
+    function getSelectedAudiobook() {
+      return audiobooks[currentAudiobookIndex];
+    }
+
+
+    function stopAndResetAudio() {
+      audiobookPlayer.pause();
+      audiobookPlayer.currentTime = 0;
+    }
+
+
+    function updatePageAddress() {
+      const selectedBookNumber =
+        currentAudiobookIndex + 1;
+
+      const newAddress =
+        `${window.location.pathname}?book=${selectedBookNumber}`;
+
+      window.history.replaceState(
+        {},
+        "",
+        newAddress
+      );
+    }
+
+
+    function updateAudiobookGallery() {
+      const previousAudiobook =
+        audiobooks[getPreviousIndex()];
+
+      const currentAudiobook =
+        getSelectedAudiobook();
+
+      const nextAudiobook =
+        audiobooks[getNextIndex()];
+
+
+      stopAndResetAudio();
+
+
+      leftAudiobookCover.src =
+        previousAudiobook.cover;
+
+      leftAudiobookCover.alt =
+        previousAudiobook.title;
+
+
+      mainAudiobookCover.src =
+        currentAudiobook.cover;
+
+      mainAudiobookCover.alt =
+        currentAudiobook.title;
+
+
+      rightAudiobookCover.src =
+        nextAudiobook.cover;
+
+      rightAudiobookCover.alt =
+        nextAudiobook.title;
+
+
+      audiobookPlayer.src =
+        currentAudiobook.audio;
+
+      audiobookPlayer.load();
+
+
+      meditationButton.setAttribute(
+        "aria-label",
+        `Open the meditation for ${currentAudiobook.title}`
+      );
+
+
+      bookButton.setAttribute(
+        "aria-label",
+        `Open ${currentAudiobook.title}`
+      );
+
+
+      updatePageAddress();
+    }
+
+
+    function showPreviousAudiobook() {
+      currentAudiobookIndex =
+        (
+          currentAudiobookIndex - 1 + audiobooks.length
+        ) % audiobooks.length;
+
+      updateAudiobookGallery();
+    }
+
+
+    function showNextAudiobook() {
+      currentAudiobookIndex =
+        (
+          currentAudiobookIndex + 1
+        ) % audiobooks.length;
+
+      updateAudiobookGallery();
+    }
+
+
+    async function playSelectedAudiobook() {
+      audiobookPlayer.muted = false;
+
+      if (audiobookPlayer.volume === 0) {
+        audiobookPlayer.volume = 1;
+      }
+
+      try {
+        await audiobookPlayer.play();
+
+      } catch (error) {
+        console.error(
+          "The audiobook sample could not be played:",
+          error
+        );
+      }
+    }
+
+
+    function openSelectedBook() {
+      const selectedBook =
+        getSelectedAudiobook();
+
+      window.location.href =
+        selectedBook.bookPage;
+    }
+
+
+    function openSelectedMeditation() {
+      const selectedBookNumber =
+        currentAudiobookIndex + 1;
+
+      window.location.href =
+        `meditation-gallery.html?book=${selectedBookNumber}`;
+    }
+
+
+    previousAudiobookButton.addEventListener(
+      "click",
+      showPreviousAudiobook
+    );
+
+
+    nextAudiobookButton.addEventListener(
+      "click",
+      showNextAudiobook
+    );
+
+
+    leftAudiobookCover.addEventListener(
+      "click",
+      showPreviousAudiobook
+    );
+
+
+    rightAudiobookCover.addEventListener(
+      "click",
+      showNextAudiobook
+    );
+
+
+    playButton.addEventListener(
+      "click",
+      playSelectedAudiobook
+    );
+
+
+    stopButton.addEventListener(
+      "click",
+      stopAndResetAudio
+    );
+
+
+    soundOnButton.addEventListener(
+      "click",
+      function () {
+        audiobookPlayer.muted = false;
+        audiobookPlayer.volume = 1;
+      }
+    );
+
+
+    muteButton.addEventListener(
+      "click",
+      function () {
+        audiobookPlayer.muted = true;
+      }
+    );
+
+
+    bookButton.addEventListener(
+      "click",
+      openSelectedBook
+    );
+
+
+    meditationButton.addEventListener(
+      "click",
+      openSelectedMeditation
+    );
+
+
+    document.addEventListener(
+      "keydown",
+      function (event) {
+
+        if (event.key === "ArrowLeft") {
+          showPreviousAudiobook();
+        }
+
+        if (event.key === "ArrowRight") {
+          showNextAudiobook();
+        }
+
+        if (
+          event.code === "Space" &&
+          event.target.tagName !== "BUTTON"
+        ) {
+          event.preventDefault();
+          playSelectedAudiobook();
+        }
+
+      }
+    );
+
+
+    updateAudiobookGallery();
+  </script>
+
+</body>
+
+</html>

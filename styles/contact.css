@@ -1,0 +1,319 @@
+/* =========================================
+   CONTACT PAGE
+========================================= */
+
+.contact-page {
+    margin: 0;
+
+    background-image: url("../assets/images/backgrounds/background-contact.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    font-family: 'Nunito', sans-serif;
+}
+
+
+/* =========================================
+   MENU BUTTON
+========================================= */
+
+.contact-menu {
+    position: absolute;
+
+    top: 35px;
+    right: 35px;
+
+    z-index: 100;
+}
+
+.contact-menu img {
+    width: 55px;
+    height: auto;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.contact-logo {
+    position: absolute;
+
+    top: 20px;
+    right: 110px;
+}
+
+.contact-logo img {
+    width: 150px;
+    height: auto;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.contact-container {
+    position: absolute;
+
+    top: 55%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 100%;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.contact-container h1 {
+    margin: 0 0 60px 0;
+
+    font-size: 2.3rem;
+    font-weight: 200;
+
+    color: rgba(167, 104, 247, 0.92);
+
+    text-shadow: 0 0 8px rgba(255,255,255,0.10);
+}
+
+
+/* =========================================
+   ICONS
+========================================= */
+
+.contact-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 34px;
+
+    flex-wrap: wrap;
+}
+
+.contact-icons img {
+    width: 82px;
+    height: auto;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.contact-icons img:hover {
+    transform: scale(1.08);
+
+    opacity: 0.92;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .contact-container h1 {
+        font-size: 2rem;
+        line-height: 1.4;
+    }
+
+    .contact-icons {
+        gap: 20px;
+    }
+
+    .contact-icons img {
+        width: 62px;
+    }
+
+    .contact-logo img {
+        width: 110px;
+    }
+}
+/* =========================================
+   MOBILE — CONTACT PAGE
+========================================= */
+
+@media screen and (max-width: 700px) {
+
+  .contact-page {
+    min-height: 100svh;
+    height: auto;
+
+    background-size: cover;
+    background-position: center;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+
+  /* MENU */
+
+  .contact-menu {
+    top: 18px;
+    right: 18px;
+  }
+
+  .contact-menu img {
+    width: 50px;
+  }
+
+
+  /* LOGO */
+
+  .contact-logo {
+    top: 18px;
+    left: 18px;
+    right: auto;
+  }
+
+  .contact-logo img {
+    width: 105px;
+  }
+
+
+  /* MAIN CONTENT */
+
+  .contact-container {
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    transform: none;
+
+    width: 100%;
+    min-height: 100svh;
+
+    padding:
+      150px
+      24px
+      70px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    box-sizing: border-box;
+  }
+
+
+  /* TITLE */
+
+  .contact-container h1 {
+    width: 100%;
+    max-width: 340px;
+
+    margin:
+      0
+      auto
+      45px;
+
+    font-size: 1.55rem;
+    line-height: 1.45;
+  }
+
+
+  /* ICONS */
+
+  .contact-icons {
+    width: 100%;
+    max-width: 300px;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+
+    gap: 22px;
+  }
+
+  .contact-icons a {
+    display: block;
+    line-height: 0;
+  }
+
+  .contact-icons img {
+    width: 64px;
+  }
+
+}
+
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media screen and (max-width: 420px) {
+
+  .contact-menu {
+    top: 14px;
+    right: 14px;
+  }
+
+  .contact-menu img {
+    width: 46px;
+  }
+
+
+  .contact-logo {
+    top: 14px;
+    left: 14px;
+  }
+
+  .contact-logo img {
+    width: 95px;
+  }
+
+
+  .contact-container {
+    padding:
+      135px
+      20px
+      60px;
+  }
+
+
+  .contact-container h1 {
+    max-width: 320px;
+
+    margin-bottom: 38px;
+
+    font-size: 1.35rem;
+    line-height: 1.45;
+  }
+
+
+  .contact-icons {
+    max-width: 260px;
+
+    gap: 18px;
+  }
+
+  .contact-icons img {
+    width: 58px;
+  }
+
+}

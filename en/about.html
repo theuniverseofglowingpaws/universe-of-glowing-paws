@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>About the Project | The Universe of Glowing Paws</title>
+
+  <link
+    rel="stylesheet"
+    href="../styles/about.css">
+</head>
+
+<body class="about-page">
+
+  <!-- MENU: HOME -->
+
+  <a
+    href="home.html"
+    class="menu-button"
+    aria-label="Return to the home page">
+
+    <img
+      src="../assets/images/icons/menu.gif"
+      alt="Menu">
+
+  </a>
+
+
+  <!-- SCROLL BUTTONS -->
+
+  <div
+    class="scroll-buttons"
+    aria-label="Page scrolling controls">
+
+    <button
+      type="button"
+      id="scrollTopButton"
+      class="about-scroll-button"
+      aria-label="Scroll to the top">
+
+      <img
+        src="../assets/images/icons/up.gif"
+        alt="Scroll up">
+
+    </button>
+
+
+    <button
+      type="button"
+      id="scrollBottomButton"
+      class="about-scroll-button"
+      aria-label="Scroll to the bottom">
+
+      <img
+        src="../assets/images/icons/down.gif"
+        alt="Scroll down">
+
+    </button>
+
+  </div>
+
+
+  <!-- ABOUT CONTENT -->
+
+  <main class="about-container">
+
+    <h1>About The Universe of Glowing Paws</h1>
+
+    <div class="about-text">
+
+      <p>
+        The Universe of Glowing Paws was born from one very simple wish:
+        to help children grow up with emotional tools that many of us
+        never learned when we were little.
+      </p>
+
+      <p>
+        As a mother, I often searched for warm and meaningful stories
+        that could gently help children understand emotions, fears,
+        calmness, and mindfulness in a natural and comforting way.
+      </p>
+
+      <p>
+        Over the years, through personal experiences, motherhood,
+        and a deep interest in psychology, emotional development,
+        and mindful living, this project slowly began to take shape.
+      </p>
+
+      <p>
+        What started as only a few stories gradually became an entire
+        emotional universe built around characters inspired by our own
+        cats: Velcro, Luna, and Findus.
+      </p>
+
+      <p>
+        Velcro’s story holds a very special place in my heart.
+        My husband rescued her from a highway after someone threw her
+        from a moving truck.
+      </p>
+
+      <p>
+        Despite such a difficult beginning, she grew into an incredibly
+        gentle and loving soul, always quietly appearing beside whoever
+        needed comfort the most.
+      </p>
+
+      <p>
+        Through these stories, children slowly discover not only Velcro,
+        but also her family, friends, and the gentle world around them,
+        one step at a time.
+      </p>
+
+      <p>
+        Each character carries different emotions, personalities,
+        fears, strengths, and ways of understanding the world.
+      </p>
+
+      <p>
+        These books are created to offer children a calm and safe
+        space—a place where emotions are welcome, fears can soften,
+        and mindfulness becomes something simple, warm, and natural.
+      </p>
+
+      <p>
+        The Universe of Glowing Paws is more than a series of stories.
+        It is a growing world created with love, care, and the hope that
+        children and parents can feel a little more understood,
+        connected, and emotionally supported together.
+      </p>
+
+    </div>
+
+  </main>
+
+
+  <!-- BOTTOM NAVIGATION -->
+
+  <nav
+    class="about-navigation"
+    aria-label="About-page navigation">
+
+    <!-- BACK: HOME -->
+
+    <a
+      href="home.html"
+      aria-label="Return to the home page">
+
+      <img
+        src="../assets/images/icons/back.gif"
+        alt="Back to home">
+
+    </a>
+
+
+    <!-- NEXT: CONTACT -->
+
+    <a
+      href="contact.html"
+      aria-label="Continue to the contact page">
+
+      <img
+        src="../assets/images/icons/next.gif"
+        alt="Next: Contact">
+
+    </a>
+
+  </nav>
+
+
+  <script>
+    const scrollTopButton =
+      document.getElementById("scrollTopButton");
+
+    const scrollBottomButton =
+      document.getElementById("scrollBottomButton");
+
+    const aboutNavigation =
+      document.querySelector(".about-navigation");
+
+
+    scrollTopButton.addEventListener(
+      "click",
+      function () {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      }
+    );
+
+
+    scrollBottomButton.addEventListener(
+      "click",
+      function () {
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: "smooth"
+        });
+      }
+    );
+
+
+    function updateBottomNavigation() {
+      const scrollPosition =
+        window.innerHeight + window.scrollY;
+
+      const pageHeight =
+        document.documentElement.scrollHeight;
+
+      if (scrollPosition >= pageHeight - 120) {
+        aboutNavigation.classList.add("show");
+      } else {
+        aboutNavigation.classList.remove("show");
+      }
+    }
+
+
+    window.addEventListener(
+      "scroll",
+      updateBottomNavigation
+    );
+
+
+    updateBottomNavigation();
+  </script>
+
+</body>
+
+</html>

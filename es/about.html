@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sobre el Proyecto | The Universe of Glowing Paws</title>
+
+    <link rel="stylesheet" href="../styles/about.css">
+</head>
+
+<body class="about-page">
+
+    <!-- MENU -->
+
+    <a href="home.html" class="menu-button">
+
+        <img
+            src="../assets/images/icons/menu.gif"
+            alt="Menú">
+
+    </a>
+
+
+    <!-- BOTONES DE DESPLAZAMIENTO -->
+
+    <div class="scroll-buttons">
+
+        <img
+            id="scrollTopButton"
+            src="../assets/images/icons/up.gif"
+            alt="Subir">
+
+        <img
+            id="scrollBottomButton"
+            src="../assets/images/icons/down.gif"
+            alt="Bajar">
+
+    </div>
+
+
+    <!-- CONTENIDO -->
+
+    <section class="about-container">
+
+        <h1>Sobre The Universe of Glowing Paws</h1>
+
+        <div class="about-text">
+
+            <p>
+                The Universe of Glowing Paws nació de un deseo muy sencillo:
+                ayudar a los niños a crecer con herramientas emocionales que
+                muchos de nosotros nunca aprendimos cuando éramos pequeños.
+            </p>
+
+            <p>
+                Como madre, muchas veces busqué historias cálidas y significativas
+                que ayudaran a los niños a comprender sus emociones, sus miedos,
+                la calma y la atención plena de una forma natural y reconfortante.
+            </p>
+
+            <p>
+                Con el paso de los años, gracias a experiencias personales,
+                la maternidad y un profundo interés por la psicología,
+                el desarrollo emocional y la vida consciente,
+                este proyecto comenzó a tomar forma poco a poco.
+            </p>
+
+            <p>
+                Lo que comenzó como unas pocas historias terminó convirtiéndose
+                en un universo emocional construido alrededor de personajes
+                inspirados en nuestros propios gatos:
+                Velcro, Luna y Findus.
+            </p>
+
+            <p>
+                La historia de Velcro ocupa un lugar muy especial en mi corazón.
+                Mi esposo la rescató de una carretera después de que alguien
+                la arrojara desde un camión en movimiento.
+            </p>
+
+            <p>
+                A pesar de un comienzo tan difícil,
+                creció hasta convertirse en un alma increíblemente dulce
+                y amorosa, siempre apareciendo silenciosamente junto a quien
+                más necesitaba consuelo.
+            </p>
+
+            <p>
+                A través de estas historias, los niños descubren poco a poco
+                no solo a Velcro, sino también a su familia,
+                sus amigos y el tierno mundo que los rodea,
+                paso a paso.
+            </p>
+
+            <p>
+                Cada personaje representa diferentes emociones,
+                personalidades, miedos, fortalezas
+                y maneras de comprender el mundo.
+            </p>
+
+            <p>
+                Estos libros fueron creados para ofrecer a los niños
+                un lugar tranquilo y seguro,
+                donde las emociones son bienvenidas,
+                los miedos pueden suavizarse
+                y la atención plena se convierte
+                en algo sencillo, cálido y natural.
+            </p>
+
+            <p>
+                The Universe of Glowing Paws es mucho más que una colección
+                de historias.
+                Es un universo emocional en constante crecimiento,
+                creado con amor, dedicación y la esperanza de que niños
+                y familias puedan sentirse un poco más comprendidos,
+                conectados y emocionalmente acompañados.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- NAVEGACIÓN INFERIOR -->
+
+    <div class="about-navigation">
+
+        <!-- VOLVER AL INICIO -->
+
+        <a href="home.html">
+
+            <img
+                src="../assets/images/icons/back.gif"
+                alt="Inicio">
+
+        </a>
+
+
+        <!-- SIGUIENTE -->
+
+        <a href="contact.html">
+
+            <img
+                src="../assets/images/icons/next.gif"
+                alt="Contacto">
+
+        </a>
+
+    </div>
+
+
+    <script>
+
+        const scrollTopButton =
+            document.getElementById("scrollTopButton");
+
+        const scrollBottomButton =
+            document.getElementById("scrollBottomButton");
+
+
+        scrollTopButton.addEventListener(
+            "click",
+            function () {
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            }
+        );
+
+
+        scrollBottomButton.addEventListener(
+            "click",
+            function () {
+
+                window.scrollTo({
+                    top: document.body.scrollHeight,
+                    behavior: "smooth"
+                });
+
+            }
+        );
+
+
+        window.addEventListener(
+            "scroll",
+            function () {
+
+                const navigation =
+                    document.querySelector(".about-navigation");
+
+                const scrollPosition =
+                    window.innerHeight + window.scrollY;
+
+                const pageHeight =
+                    document.body.offsetHeight;
+
+                if (scrollPosition >= pageHeight - 120) {
+
+                    navigation.classList.add("show");
+
+                } else {
+
+                    navigation.classList.remove("show");
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

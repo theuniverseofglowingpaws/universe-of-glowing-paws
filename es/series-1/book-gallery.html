@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Book Gallery | The Universe of Glowing Paws</title>
+
+  <link
+    rel="stylesheet"
+    href="../../styles/book-page.css">
+</head>
+
+<body class="book-gallery-body">
+
+  <main class="gallery-page">
+
+    <!-- MENU BUTTON -->
+
+    <a
+      href="../home.html"
+      class="menu-link"
+      aria-label="Return to the main menu">
+
+      <img
+        src="../../assets/images/icons/menu.gif"
+        alt="Menu"
+        class="menu-btn">
+
+    </a>
+
+
+    <!-- LARGE LEFT ARROW -->
+
+    <button
+      type="button"
+      class="gallery-control gallery-control-left"
+      id="previousBookButton"
+      aria-label="Previous book">
+
+      <img
+        src="../../assets/images/icons/back-big.gif"
+        alt=""
+        class="big-nav">
+
+    </button>
+
+
+    <!-- LARGE RIGHT ARROW -->
+
+    <button
+      type="button"
+      class="gallery-control gallery-control-right"
+      id="nextBookButton"
+      aria-label="Next book">
+
+      <img
+        src="../../assets/images/icons/next-big.gif"
+        alt=""
+        class="big-nav">
+
+    </button>
+
+
+    <!-- BOOK GALLERY -->
+
+    <section
+      class="books-wrapper"
+      aria-label="Book gallery">
+
+      <!-- LEFT PREVIEW -->
+
+      <img
+        id="leftBook"
+        src=""
+        alt=""
+        class="book left-book">
+
+
+      <!-- ACTIVE CENTER BOOK -->
+
+      <a
+        id="activeBookLink"
+        href="#"
+        class="active-book-link">
+
+        <img
+          id="activeBook"
+          src=""
+          alt=""
+          class="book active-book">
+
+      </a>
+
+
+      <!-- RIGHT PREVIEW -->
+
+      <img
+        id="rightBook"
+        src=""
+        alt=""
+        class="book right-book">
+
+    </section>
+
+  </main>
+
+
+  <script>
+    const books = [
+      {
+        title: "The Secret Glow",
+        cover: "../../assets/images/books/secret-garden.jpg",
+        page: "secret-garden-book.html"
+      },
+      {
+        title: "Luna's Brave Dreams",
+        cover: "../../assets/images/books/brave-dreams.jpg",
+        page: "brave-dreams-book.html"
+      },
+      {
+        title: "Velcro's Thankful Mistake",
+        cover: "../../assets/images/books/thankful-mistake.jpg",
+        page: "thankful-mistake-book.html"
+      },
+      {
+        title: "Velcro's Same Heart Walk",
+        cover: "../../assets/images/books/same-hearts.jpg",
+        page: "same-hearts-book.html"
+      }
+    ];
+
+
+    let currentBookIndex = 0;
+
+
+    const leftBook =
+      document.getElementById("leftBook");
+
+    const activeBook =
+      document.getElementById("activeBook");
+
+    const rightBook =
+      document.getElementById("rightBook");
+
+    const activeBookLink =
+      document.getElementById("activeBookLink");
+
+    const previousBookButton =
+      document.getElementById("previousBookButton");
+
+    const nextBookButton =
+      document.getElementById("nextBookButton");
+
+
+    function getPreviousIndex() {
+      return (
+        currentBookIndex - 1 + books.length
+      ) % books.length;
+    }
+
+
+    function getNextIndex() {
+      return (
+        currentBookIndex + 1
+      ) % books.length;
+    }
+
+
+    function updateCarousel() {
+      const previousBook =
+        books[getPreviousIndex()];
+
+      const currentBook =
+        books[currentBookIndex];
+
+      const nextBook =
+        books[getNextIndex()];
+
+
+      leftBook.src =
+        previousBook.cover;
+
+      leftBook.alt =
+        previousBook.title;
+
+
+      activeBook.src =
+        currentBook.cover;
+
+      activeBook.alt =
+        currentBook.title;
+
+      activeBookLink.href =
+        currentBook.page;
+
+      activeBookLink.setAttribute(
+        "aria-label",
+        `Open ${currentBook.title}`
+      );
+
+
+      rightBook.src =
+        nextBook.cover;
+
+      rightBook.alt =
+        nextBook.title;
+    }
+
+
+    function showPreviousBook() {
+      currentBookIndex =
+        (
+          currentBookIndex - 1 + books.length
+        ) % books.length;
+
+      updateCarousel();
+    }
+
+
+    function showNextBook() {
+      currentBookIndex =
+        (
+          currentBookIndex + 1
+        ) % books.length;
+
+      updateCarousel();
+    }
+
+
+    previousBookButton.addEventListener(
+      "click",
+      showPreviousBook
+    );
+
+
+    nextBookButton.addEventListener(
+      "click",
+      showNextBook
+    );
+
+
+    leftBook.addEventListener(
+      "click",
+      showPreviousBook
+    );
+
+
+    rightBook.addEventListener(
+      "click",
+      showNextBook
+    );
+
+
+    document.addEventListener(
+      "keydown",
+      function (event) {
+
+        if (event.key === "ArrowLeft") {
+          showPreviousBook();
+        }
+
+        if (event.key === "ArrowRight") {
+          showNextBook();
+        }
+
+      }
+    );
+
+
+    updateCarousel();
+  </script>
+
+</body>
+
+</html>

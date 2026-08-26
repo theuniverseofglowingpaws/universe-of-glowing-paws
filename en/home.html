@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>The Universe of Glowing Paws</title>
+
+  <link
+    rel="stylesheet"
+    href="../styles/style.css">
+</head>
+
+<body>
+
+  <main class="hero">
+
+    <!-- LOGO -->
+
+    <img
+      src="../assets/images/branding/logo.gif"
+      alt="The Universe of Glowing Paws"
+      class="logo">
+
+
+    <!-- TITLE -->
+
+    <div class="hero-text">
+
+      <h1>
+        The Universe of Glowing Paws
+      </h1>
+
+      <p>
+        Where emotions find calm
+      </p>
+
+    </div>
+
+
+    <!-- CAT -->
+
+    <img
+      src="../assets/images/branding/velcro-cat.gif"
+      alt="Velcro"
+      class="cat">
+
+
+    <!-- NAVIGATION -->
+
+    <nav
+      class="nav-icons"
+      aria-label="Main navigation">
+
+      <!-- BOOKS -->
+
+      <a
+        href="book-landing.html"
+        aria-label="Books">
+
+        <img
+          src="../assets/images/icons/books.gif"
+          alt="Books"
+          class="icon-btn">
+
+      </a>
+
+
+      <!-- AUDIOBOOKS -->
+
+      <a
+        href="series-1/audiobook-landing.html"
+        aria-label="Audiobooks">
+
+        <img
+          src="../assets/images/icons/audiobook.gif"
+          alt="Audiobooks"
+          class="icon-btn">
+
+      </a>
+
+
+      <!-- MEDITATIONS -->
+
+      <a
+        href="series-1/meditation-landing.html"
+        aria-label="Meditations">
+
+        <img
+          src="../assets/images/icons/meditation.gif"
+          alt="Meditations"
+          class="icon-btn">
+
+      </a>
+
+
+      <!-- GALLERY -->
+      <!-- Add the gallery button here later if you want one -->
+
+
+      <!-- ABOUT -->
+
+      <a
+        href="about.html"
+        aria-label="About">
+
+        <img
+          src="../assets/images/icons/aboutus.gif"
+          alt="About Us"
+          class="icon-btn">
+
+      </a>
+
+
+      <!-- CONTACT -->
+
+      <a
+        href="contact.html"
+        aria-label="Contact">
+
+        <img
+          src="../assets/images/icons/contact.gif"
+          alt="Contact"
+          class="icon-btn">
+
+      </a>
+
+    </nav>
+
+
+    <!-- LANGUAGE SWITCH -->
+
+    <div
+      class="language-switch"
+      aria-label="Language selector">
+
+      <!-- ENGLISH -->
+
+      <a
+        href="#"
+        id="englishButton"
+        aria-label="English">
+
+        <img
+          src="../assets/images/icons/english.gif"
+          alt="English"
+          class="language-flag">
+
+      </a>
+
+
+      <!-- SPANISH -->
+
+      <a
+        href="#"
+        id="spanishButton"
+        aria-label="Español">
+
+        <img
+          src="../assets/images/icons/spanish.gif"
+          alt="Español"
+          class="language-flag">
+
+      </a>
+
+    </div>
+
+
+    <!-- MUSIC -->
+
+    <div class="music-toggle">
+
+      <img
+        src="../assets/images/icons/on.gif"
+        alt="Music"
+        class="music-btn"
+        id="musicToggle">
+
+    </div>
+
+  </main>
+
+
+  <!-- AUDIO -->
+
+  <audio
+    id="bgMusic"
+    loop
+    preload="auto">
+
+    <source
+      src="../assets/music/ambient.mp3"
+      type="audio/mpeg">
+
+  </audio>
+
+
+  <!-- MUSIC SCRIPT -->
+
+  <script>
+
+    const bgMusic =
+      document.getElementById("bgMusic");
+
+    const musicToggle =
+      document.getElementById("musicToggle");
+
+    let musicPlaying = false;
+
+
+    musicToggle.addEventListener(
+      "click",
+      async function () {
+
+        if (!musicPlaying) {
+
+          try {
+
+            await bgMusic.play();
+
+            musicPlaying = true;
+
+            musicToggle.src =
+              "../assets/images/icons/on.gif";
+
+          } catch (error) {
+
+            console.error(
+              "Music could not be played:",
+              error
+            );
+
+          }
+
+        } else {
+
+          bgMusic.pause();
+
+          musicPlaying = false;
+
+          musicToggle.src =
+            "../assets/images/icons/off.gif";
+
+        }
+
+      }
+    );
+
+  </script>
+
+
+  <!-- LANGUAGE SWITCH SCRIPT -->
+
+  <script>
+
+    const englishButton =
+      document.getElementById("englishButton");
+
+    const spanishButton =
+      document.getElementById("spanishButton");
+
+
+    function switchLanguage(language) {
+
+      const currentPath =
+        window.location.pathname;
+
+      let newPath =
+        currentPath;
+
+
+      if (language === "en") {
+
+        newPath =
+          currentPath.replace(
+            "/es/",
+            "/en/"
+          );
+
+      }
+
+
+      if (language === "es") {
+
+        newPath =
+          currentPath.replace(
+            "/en/",
+            "/es/"
+          );
+
+      }
+
+
+      window.location.href =
+        newPath +
+        window.location.search +
+        window.location.hash;
+
+    }
+
+
+    englishButton.addEventListener(
+      "click",
+      function (event) {
+
+        event.preventDefault();
+
+        switchLanguage("en");
+
+      }
+    );
+
+
+    spanishButton.addEventListener(
+      "click",
+      function (event) {
+
+        event.preventDefault();
+
+        switchLanguage("es");
+
+      }
+    );
+
+
+    /* ACTIVE LANGUAGE */
+
+    if (
+      window.location.pathname.includes("/en/")
+    ) {
+
+      englishButton.classList.add(
+        "active-language"
+      );
+
+    }
+
+
+    if (
+      window.location.pathname.includes("/es/")
+    ) {
+
+      spanishButton.classList.add(
+        "active-language"
+      );
+
+    }
+
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,399 @@
+/* =========================================
+   ABOUT PAGE
+========================================= */
+
+.about-page {
+    margin: 0;
+
+    background-image: url("../assets/images/backgrounds/background-about-us.jpg");
+
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    font-family: 'Nunito', sans-serif;
+}
+
+/* =========================================
+   MENU BUTTON
+========================================= */
+
+.menu-button {
+    position: fixed;
+
+    top: 35px;
+    right: 35px;
+
+    z-index: 100;
+}
+
+.menu-button img {
+    width: 55px;
+    height: auto;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   ABOUT CONTAINER
+========================================= */
+
+.about-container {
+    width: 90%;
+    max-width: 600px;
+
+    margin: auto;
+
+    padding-top: 70px;
+    padding-bottom: 180px;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.about-container h1 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 200;
+
+    font-size: 3.2rem;
+
+    color: rgba(167, 104, 247, 0.92);
+
+    margin-bottom: 60px;
+
+    text-shadow: 0 0 8px rgba(255,255,255,0.12);
+}
+
+
+/* =========================================
+   TEXT
+========================================= */
+
+.about-text {
+    display: flex;
+    flex-direction: column;
+
+    gap: 34px;
+}
+
+.about-text p {
+    margin: 0;
+
+    font-size: 1.15rem;
+    line-height: 1.7;
+    font-weight: 200;
+
+    color: rgba(167, 104, 247, 0.88);
+
+    text-shadow: 0 0 6px rgba(255,255,255,0.10);
+}
+
+
+/* =========================================
+   SCROLL BUTTONS
+========================================= */
+
+.scroll-buttons {
+    position: fixed;
+
+    right: 120px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 180px;
+
+    z-index: 100;
+}
+
+.scroll-buttons img {
+    width: 30px;
+    height: auto;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease;
+}
+
+.scroll-buttons img:hover {
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   BOTTOM NAVIGATION
+========================================= */
+
+.about-navigation {
+    position: fixed;
+
+    left: 50%;
+    bottom: 40px;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+
+    gap: 110px;
+
+    z-index: 100;
+}
+
+.about-navigation img {
+    width: 52px;
+    height: auto;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease;
+}
+
+.about-navigation img:hover {
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .about-container h1 {
+        font-size: 2.4rem;
+    }
+
+    .about-text p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .scroll-buttons {
+        right: 35px;
+        gap: 120px;
+    }
+
+    .scroll-buttons img {
+        width: 46px;
+    }
+
+    .about-navigation {
+        gap: 70px;
+    }
+
+    .about-navigation img {
+        width: 42px;
+    }
+}
+/* =========================================
+   BOTTOM NAVIGATION
+========================================= */
+
+.about-navigation {
+    position: fixed;
+
+    left: 50%;
+    bottom: 40px;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+
+    gap: 110px;
+
+    z-index: 100;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.6s ease;
+}
+
+
+/* SHOW NAVIGATION */
+
+.about-navigation.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.about-navigation img {
+    width: 52px;
+    height: auto;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease;
+}
+
+.about-navigation img:hover {
+    transform: scale(1.05);
+}
+.about-scroll-button {
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+    outline: none;
+
+    cursor: pointer;
+}
+
+.about-scroll-button img {
+    display: block;
+}
+/* =========================================
+   MOBILE
+========================================= */
+
+@media screen and (max-width: 700px) {
+
+  .about-page {
+    min-height: 100svh;
+
+    background-size: cover;
+    background-position: center top;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .about-container {
+
+    width: 92%;
+
+    max-width: 100%;
+
+    padding-top: 70px;
+    padding-bottom: 140px;
+  }
+
+  .about-container h1 {
+
+    font-size: 2rem;
+
+    margin-bottom: 35px;
+  }
+
+  .about-text {
+
+    gap: 24px;
+  }
+
+  .about-text p {
+
+    font-size: 1rem;
+
+    line-height: 1.7;
+  }
+
+  /* MENU */
+
+  .menu-button {
+
+    top: 18px;
+    right: 18px;
+  }
+
+  .menu-button img {
+
+    width: 50px;
+  }
+
+  /* SCROLL BUTTONS */
+
+  .scroll-buttons {
+
+    right: 12px;
+
+    gap: 90px;
+  }
+
+  .scroll-buttons img {
+
+    width: 42px;
+  }
+
+  /* BOTTOM BUTTONS */
+
+  .about-navigation {
+
+    bottom: 20px;
+
+    gap: 50px;
+  }
+
+  .about-navigation img {
+
+    width: 42px;
+  }
+
+}
+
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media screen and (max-width: 420px) {
+
+  .about-container h1 {
+
+    font-size: 1.7rem;
+  }
+
+  .about-text p {
+
+    font-size: 0.95rem;
+  }
+
+  .menu-button {
+
+    top: 14px;
+    right: 14px;
+  }
+
+  .menu-button img {
+
+    width: 46px;
+  }
+
+  .scroll-buttons {
+
+    right: 8px;
+
+    gap: 75px;
+  }
+
+  .scroll-buttons img {
+
+    width: 38px;
+  }
+
+  .about-navigation {
+
+    gap: 35px;
+  }
+
+  .about-navigation img {
+
+    width: 38px;
+  }
+
+}

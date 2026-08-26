@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Meditaciones personalizadas | The Universe of Glowing Paws</title>
+
+  <link
+    rel="stylesheet"
+    href="../styles/meditations.css">
+</head>
+
+<body>
+
+  <!-- BOTÓN DE MENÚ -->
+
+  <a
+    href="home.html"
+    class="menu-button"
+    aria-label="Volver al menú principal">
+
+    <img
+      src="../assets/images/icons/menu.gif"
+      alt="Menú">
+
+  </a>
+
+
+  <!-- GALERÍA PRINCIPAL -->
+
+  <main class="meditation-gallery">
+
+    <!-- BOTÓN GRANDE IZQUIERDO -->
+
+    <button
+      type="button"
+      class="gallery-nav left-nav meditation-nav-button"
+      id="previousMeditationButton"
+      aria-label="Meditación personalizada anterior">
+
+      <img
+        src="../assets/images/icons/back-big.gif"
+        alt="">
+
+    </button>
+
+
+    <!-- BOTÓN GRANDE DERECHO -->
+
+    <button
+      type="button"
+      class="gallery-nav right-nav meditation-nav-button"
+      id="nextMeditationButton"
+      aria-label="Siguiente meditación personalizada">
+
+      <img
+        src="../assets/images/icons/next-big.gif"
+        alt="">
+
+    </button>
+
+
+    <!-- CARRUSEL -->
+
+    <section
+      class="carousel-container"
+      aria-label="Colección de meditaciones personalizadas">
+
+      <!-- IMAGEN IZQUIERDA -->
+
+      <div class="carousel-image left-image">
+
+        <img
+          id="leftMeditationImage"
+          src=""
+          alt="">
+
+      </div>
+
+
+      <!-- IMAGEN CENTRAL -->
+
+      <div class="carousel-image active-image">
+
+        <img
+          id="activeMeditationImage"
+          src=""
+          alt="">
+
+      </div>
+
+
+      <!-- IMAGEN DERECHA -->
+
+      <div class="carousel-image right-image">
+
+        <img
+          id="rightMeditationImage"
+          src=""
+          alt="">
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- TÍTULO -->
+
+  <div
+    class="gallery-title"
+    id="meditationTitle">
+  </div>
+
+
+  <!-- CONTROLES PRINCIPALES -->
+
+  <section
+    class="bottom-controls"
+    aria-label="Controles de meditación personalizada">
+
+    <!-- REPRODUCIR -->
+
+    <button
+      type="button"
+      class="meditation-icon-button"
+      id="playButton"
+      aria-label="Reproducir muestra de meditación">
+
+      <img
+        src="../assets/images/icons/play.gif"
+        alt="Reproducir">
+
+    </button>
+
+
+    <!-- DETENER -->
+
+    <button
+      type="button"
+      class="meditation-icon-button"
+      id="stopButton"
+      aria-label="Detener muestra de meditación">
+
+      <img
+        src="../assets/images/icons/stop.gif"
+        alt="Detener">
+
+    </button>
+
+
+    <!-- ETSY -->
+
+    <button
+      type="button"
+      class="meditation-icon-button"
+      id="etsyButton"
+      aria-label="Ver esta meditación personalizada en Etsy">
+
+      <img
+        class="big-icon"
+        src="../assets/images/icons/etsy.gif"
+        alt="Etsy">
+
+    </button>
+
+  </section>
+
+
+  <!-- CONTROLES DE SONIDO -->
+
+  <section
+    class="sound-controls"
+    aria-label="Controles de sonido">
+
+    <button
+      type="button"
+      class="meditation-sound-button"
+      id="soundOnButton"
+      aria-label="Activar sonido">
+
+      <img
+        src="../assets/images/icons/sound-on.gif"
+        alt="Sonido activado">
+
+    </button>
+
+
+    <button
+      type="button"
+      class="meditation-sound-button"
+      id="muteButton"
+      aria-label="Silenciar audio">
+
+      <img
+        src="../assets/images/icons/sound-off.gif"
+        alt="Silenciar">
+
+    </button>
+
+  </section>
+
+
+  <!-- REPRODUCTOR DE AUDIO OCULTO -->
+
+  <audio
+    id="meditationPlayer"
+    preload="metadata">
+  </audio>
+
+
+  <script>
+
+    const meditations = [
+
+      {
+        title: "Dulces sueños",
+
+        image:
+          "../assets/images/meditations/sweet-dreams.jpg",
+
+        audio:
+          "../assets/music/dulces-suenos.mp3",
+
+        etsyUrl: ""
+      },
+
+
+      {
+        title: "Miedo a la oscuridad",
+
+        image:
+          "../assets/images/meditations/night-fear.jpg",
+
+        audio:
+          "../assets/music/miedo-de-noche.mp3",
+
+        etsyUrl: ""
+      },
+
+
+      {
+        title: "Grandes emociones",
+
+        image:
+          "../assets/images/meditations/big-feelings.jpg",
+
+        audio:
+          "../assets/music/grandes-emociones.mp3",
+
+        etsyUrl: ""
+      }
+
+    ];
+
+
+    const urlParameters =
+      new URLSearchParams(
+        window.location.search
+      );
+
+
+    const requestedMeditation =
+      Number(
+        urlParameters.get("meditation")
+      );
+
+
+    let currentMeditationIndex =
+
+      Number.isInteger(requestedMeditation) &&
+      requestedMeditation >= 1 &&
+      requestedMeditation <= meditations.length
+
+        ? requestedMeditation - 1
+
+        : 0;
+
+
+    const leftMeditationImage =
+      document.getElementById(
+        "leftMeditationImage"
+      );
+
+
+    const activeMeditationImage =
+      document.getElementById(
+        "activeMeditationImage"
+      );
+
+
+    const rightMeditationImage =
+      document.getElementById(
+        "rightMeditationImage"
+      );
+
+
+    const meditationTitle =
+      document.getElementById(
+        "meditationTitle"
+      );
+
+
+    const meditationPlayer =
+      document.getElementById(
+        "meditationPlayer"
+      );
+
+
+    const previousMeditationButton =
+      document.getElementById(
+        "previousMeditationButton"
+      );
+
+
+    const nextMeditationButton =
+      document.getElementById(
+        "nextMeditationButton"
+      );
+
+
+    const playButton =
+      document.getElementById(
+        "playButton"
+      );
+
+
+    const stopButton =
+      document.getElementById(
+        "stopButton"
+      );
+
+
+    const soundOnButton =
+      document.getElementById(
+        "soundOnButton"
+      );
+
+
+    const muteButton =
+      document.getElementById(
+        "muteButton"
+      );
+
+
+    const etsyButton =
+      document.getElementById(
+        "etsyButton"
+      );
+
+
+    function getPreviousIndex() {
+
+      return (
+        currentMeditationIndex -
+        1 +
+        meditations.length
+      ) % meditations.length;
+
+    }
+
+
+    function getNextIndex() {
+
+      return (
+        currentMeditationIndex +
+        1
+      ) % meditations.length;
+
+    }
+
+
+    function getSelectedMeditation() {
+
+      return meditations[
+        currentMeditationIndex
+      ];
+
+    }
+
+
+    function stopAndResetMeditation() {
+
+      meditationPlayer.pause();
+
+      meditationPlayer.currentTime = 0;
+
+    }
+
+
+    function loadSelectedMeditation() {
+
+      const selectedMeditation =
+        getSelectedMeditation();
+
+
+      stopAndResetMeditation();
+
+
+      meditationPlayer.src =
+        selectedMeditation.audio;
+
+
+      meditationPlayer.load();
+
+    }
+
+
+    function updatePageAddress() {
+
+      const selectedMeditationNumber =
+        currentMeditationIndex + 1;
+
+
+      const newAddress =
+        `${window.location.pathname}?meditation=${selectedMeditationNumber}`;
+
+
+      window.history.replaceState(
+        {},
+        "",
+        newAddress
+      );
+
+    }
+
+
+    function updateMeditationGallery() {
+
+      const previousMeditation =
+        meditations[
+          getPreviousIndex()
+        ];
+
+
+      const currentMeditation =
+        getSelectedMeditation();
+
+
+      const nextMeditation =
+        meditations[
+          getNextIndex()
+        ];
+
+
+      leftMeditationImage.src =
+        previousMeditation.image;
+
+      leftMeditationImage.alt =
+        previousMeditation.title;
+
+
+      activeMeditationImage.src =
+        currentMeditation.image;
+
+      activeMeditationImage.alt =
+        currentMeditation.title;
+
+
+      rightMeditationImage.src =
+        nextMeditation.image;
+
+      rightMeditationImage.alt =
+        nextMeditation.title;
+
+
+      meditationTitle.textContent =
+        currentMeditation.title;
+
+
+      etsyButton.setAttribute(
+        "aria-label",
+        `Ver ${currentMeditation.title} en Etsy`
+      );
+
+
+      loadSelectedMeditation();
+
+      updatePageAddress();
+
+    }
+
+
+    function showPreviousMeditation() {
+
+      currentMeditationIndex =
+        (
+          currentMeditationIndex -
+          1 +
+          meditations.length
+        ) % meditations.length;
+
+
+      updateMeditationGallery();
+
+    }
+
+
+    function showNextMeditation() {
+
+      currentMeditationIndex =
+        (
+          currentMeditationIndex +
+          1
+        ) % meditations.length;
+
+
+      updateMeditationGallery();
+
+    }
+
+
+    async function playSelectedMeditation() {
+
+      meditationPlayer.muted = false;
+
+
+      if (
+        meditationPlayer.volume === 0
+      ) {
+
+        meditationPlayer.volume = 1;
+
+      }
+
+
+      try {
+
+        await meditationPlayer.play();
+
+      }
+
+      catch (error) {
+
+        console.error(
+          "No se pudo reproducir la muestra de meditación:",
+          error
+        );
+
+      }
+
+    }
+
+
+    function openSelectedEtsyListing() {
+
+      const selectedMeditation =
+        getSelectedMeditation();
+
+
+      if (
+        selectedMeditation.etsyUrl
+      ) {
+
+        window.open(
+          selectedMeditation.etsyUrl,
+          "_blank",
+          "noopener,noreferrer"
+        );
+
+      }
+
+      else {
+
+        console.log(
+          `La publicación de Etsy todavía no está conectada para ${selectedMeditation.title}.`
+        );
+
+      }
+
+    }
+
+
+    previousMeditationButton.addEventListener(
+      "click",
+      showPreviousMeditation
+    );
+
+
+    nextMeditationButton.addEventListener(
+      "click",
+      showNextMeditation
+    );
+
+
+    leftMeditationImage.addEventListener(
+      "click",
+      showPreviousMeditation
+    );
+
+
+    rightMeditationImage.addEventListener(
+      "click",
+      showNextMeditation
+    );
+
+
+    playButton.addEventListener(
+      "click",
+      playSelectedMeditation
+    );
+
+
+    stopButton.addEventListener(
+      "click",
+      stopAndResetMeditation
+    );
+
+
+    soundOnButton.addEventListener(
+      "click",
+      function () {
+
+        meditationPlayer.muted = false;
+
+        meditationPlayer.volume = 1;
+
+      }
+    );
+
+
+    muteButton.addEventListener(
+      "click",
+      function () {
+
+        meditationPlayer.muted = true;
+
+      }
+    );
+
+
+    etsyButton.addEventListener(
+      "click",
+      openSelectedEtsyListing
+    );
+
+
+    document.addEventListener(
+      "keydown",
+      function (event) {
+
+        if (
+          event.key === "ArrowLeft"
+        ) {
+
+          showPreviousMeditation();
+
+        }
+
+
+        if (
+          event.key === "ArrowRight"
+        ) {
+
+          showNextMeditation();
+
+        }
+
+
+        if (
+          event.code === "Space" &&
+          event.target.tagName !== "BUTTON"
+        ) {
+
+          event.preventDefault();
+
+          playSelectedMeditation();
+
+        }
+
+      }
+    );
+
+
+    updateMeditationGallery();
+
+  </script>
+
+</body>
+
+</html>

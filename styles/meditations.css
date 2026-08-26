@@ -1,0 +1,990 @@
+/* =========================================
+   MEDITATION LANDING PAGE
+========================================= */
+
+body {
+  margin: 0;
+}
+
+/* BACKGROUND */
+.meditation-landing {
+  height: 100vh;
+
+  background-image: url("../assets/images/backgrounds/background-meditation.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* CONTAINER */
+.meditation-landing-container {
+  position: relative;
+  height: 100vh;
+}
+
+/* =========================================
+   TEXT
+========================================= */
+
+.meditation-landing-text {
+  position: absolute;
+
+  top: 140px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 90%;
+  max-width: 1200px;
+
+  text-align: center;
+}
+
+.meditation-landing-text p {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 200;
+  font-size: 2rem;
+  line-height: 1.4;
+
+  color: rgba(167, 104, 247, 0.9);
+
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.15);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.meditation-landing-buttons {
+  position: absolute;
+
+  left: 50%;
+  bottom: 70px;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+/* SIDE BUTTONS */
+.book-btn {
+  width: 35px;
+  height: auto;
+  cursor: pointer;
+
+  transition: transform 0.2s ease;
+}
+
+/* CENTER BUTTON */
+.learn-btn {
+  width: 120px;
+  cursor: pointer;
+
+  transition: transform 0.2s ease;
+}
+
+/* HOVER */
+.book-btn:hover,
+.learn-btn:hover {
+  transform: scale(1.05);
+}
+/* =========================================
+   MEDITATION GALLERY PAGE
+========================================= */
+
+.meditation-gallery {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+
+    background-image: url("../assets/images/backgrounds/background-meditation.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   MENU BUTTON
+========================================= */
+
+.menu-button {
+    position: absolute;
+
+    top: 35px;
+    right: 35px;
+
+    z-index: 20;
+}
+
+.menu-button img {
+    width: 55px;
+    height: auto;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   CAROUSEL CONTAINER
+========================================= */
+
+.carousel-container {
+    position: absolute;
+
+    top: 41%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 620px;
+    height: 320px;
+}
+
+
+/* =========================================
+   GENERAL COVER SETTINGS
+========================================= */
+
+.carousel-image {
+    position: absolute;
+}
+
+.carousel-image img {
+    width: 100%;
+    height: auto;
+
+    display: block;
+
+    border-radius: 4px;
+}
+
+
+/* =========================================
+   LEFT COVER
+========================================= */
+
+.left-image {
+    width: 165px;
+
+    left: 35px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    opacity: 0.7;
+
+    z-index: 1;
+}
+
+
+/* =========================================
+   ACTIVE COVER
+========================================= */
+
+.active-image {
+    width: 285px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 5;
+}
+
+.active-image img {
+    box-shadow:
+        0 0 18px rgba(255,255,255,0.10),
+        0 0 28px rgba(186,140,255,0.10);
+}
+
+
+/* =========================================
+   RIGHT COVER
+========================================= */
+
+.right-image {
+    width: 165px;
+
+    right: 35px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    opacity: 0.7;
+
+    z-index: 1;
+}
+
+
+/* =========================================
+   SIDE NAVIGATION
+========================================= */
+
+.left-nav {
+    position: absolute;
+
+    left: 190px;
+    top: 40%;
+
+    transform: translateY(-50%);
+}
+
+.right-nav {
+    position: absolute;
+
+    right: 190px;
+    top: 40%;
+
+    transform: translateY(-50%);
+}
+
+.gallery-nav img {
+    width: 88px;
+    height: auto;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.gallery-title {
+    position: absolute;
+
+    left: 50%;
+    top: 70%;
+
+    transform: translateX(-50%);
+
+    font-family: 'Nunito', sans-serif;
+    font-weight: 200;
+    font-size: 2rem;
+
+    color: rgba(167, 104, 247, 0.92);
+
+    text-shadow: 0 0 8px rgba(255,255,255,0.12);
+}
+
+
+/* =========================================
+   BOTTOM CONTROLS
+========================================= */
+
+.bottom-controls {
+    position: absolute;
+
+    left: 50%;
+    top: 83%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+}
+
+.bottom-controls img {
+    width: 44px;
+    height: auto;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease;
+}
+
+.bottom-controls img:hover {
+    transform: scale(1.05);
+}
+/* BIG AUDIOBOOK + BOOK ICONS */
+
+.big-icon {
+    width: 64px !important;
+    height: auto;
+}
+
+
+/* =========================================
+   SOUND CONTROLS
+========================================= */
+
+.sound-controls {
+    position: absolute;
+
+    left: 50%;
+    top: 92%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.sound-controls img {
+    width: 43px;
+    height: auto;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .carousel-container {
+        width: 420px;
+        height: 250px;
+    }
+
+    .left-image,
+    .right-image {
+        width: 110px;
+    }
+
+    .active-image {
+        width: 210px;
+    }
+
+    .gallery-title {
+        font-size: 2.2rem;
+    }
+
+    .gallery-nav img {
+        width: 65px;
+    }
+
+    .bottom-controls img {
+        width: 36px;
+    }
+}
+.meditation-nav-button,
+.meditation-icon-button,
+.meditation-sound-button {
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.meditation-nav-button img,
+.meditation-icon-button img,
+.meditation-sound-button img {
+  display: block;
+}
+/* =========================================
+   MEDITATION CHOICE PAGE
+========================================= */
+
+.meditation-choice-page {
+  margin: 0;
+
+  min-height: 100vh;
+
+  background-image:
+    url("../assets/images/backgrounds/background-meditation.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  font-family: 'Nunito', sans-serif;
+
+  overflow-x: hidden;
+}
+
+
+/* MAIN CONTAINER */
+
+.meditation-choice-container {
+  width: 100%;
+  min-height: 100vh;
+
+  padding:
+    80px
+    40px
+    55px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+}
+
+
+/* HEADING */
+
+.meditation-choice-heading {
+  width: 90%;
+  max-width: 850px;
+
+  margin-bottom: 42px;
+
+  text-align: center;
+}
+
+.meditation-choice-heading h1 {
+  margin:
+    0
+    0
+    12px;
+
+  font-family: 'Nunito', sans-serif;
+  font-weight: 200;
+
+  font-size: 2rem;
+
+  color:
+    rgba(167, 104, 247, 0.92);
+
+  text-shadow:
+    0 0 8px rgba(255,255,255,0.18);
+}
+
+.meditation-choice-heading p {
+  margin: 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-weight: 200;
+
+  font-size: 1.25rem;
+  line-height: 1.55;
+
+  color:
+    rgba(126, 92, 148, 0.88);
+}
+
+
+/* OPTIONS */
+
+.meditation-choice-options {
+  width: 100%;
+  max-width: 850px;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+
+  gap: 70px;
+}
+
+
+/* CARD */
+
+.meditation-choice-card {
+  width: 300px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+.meditation-choice-card:hover {
+  transform:
+    translateY(-5px)
+    scale(1.02);
+
+  filter:
+    drop-shadow(
+      0 8px 16px rgba(126, 92, 148, 0.18)
+    );
+}
+
+
+/* IMAGE */
+
+.meditation-choice-image {
+  display: block;
+
+  width: 245px;
+  height: 245px;
+
+  object-fit: cover;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 6px 18px rgba(72, 42, 85, 0.12);
+
+  transition:
+    box-shadow 0.3s ease;
+}
+
+.meditation-choice-card:hover
+.meditation-choice-image {
+  box-shadow:
+    0 8px 24px rgba(72, 42, 85, 0.2);
+}
+
+
+/* TEXT */
+
+.meditation-choice-label {
+  margin-top: 20px;
+
+  text-align: center;
+}
+
+.meditation-choice-label h2 {
+  margin:
+    0
+    0
+    7px;
+
+  font-family: 'Nunito', sans-serif;
+  font-weight: 200;
+
+  font-size: 1.45rem;
+
+  color:
+    rgba(167, 104, 247, 0.94);
+}
+
+.meditation-choice-label p {
+  margin: 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-weight: 200;
+
+  font-size: 1rem;
+  line-height: 1.45;
+
+  color:
+    rgba(108, 85, 122, 0.84);
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+  .meditation-choice-options {
+    gap: 35px;
+  }
+
+  .meditation-choice-card {
+    width: 260px;
+  }
+
+  .meditation-choice-image {
+    width: 220px;
+    height: 220px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media screen and (max-width: 700px) {
+
+  .meditation-choice-page {
+    min-height: 100svh;
+
+    background-size: cover;
+    background-position: center;
+
+    overflow-y: auto;
+  }
+
+
+  .meditation-choice-container {
+    min-height: 100svh;
+
+    padding:
+      80px
+      22px
+      60px;
+
+    justify-content: flex-start;
+  }
+
+
+  .meditation-choice-heading {
+    width: 100%;
+
+    margin-bottom: 32px;
+  }
+
+  .meditation-choice-heading h1 {
+    font-size: 1.55rem;
+  }
+
+  .meditation-choice-heading p {
+    max-width: 340px;
+
+    margin:
+      0
+      auto;
+
+    font-size: 1.05rem;
+  }
+
+
+  .meditation-choice-options {
+    width: 100%;
+
+    flex-direction: column;
+    align-items: center;
+
+    gap: 40px;
+  }
+
+
+  .meditation-choice-card {
+    width: 100%;
+    max-width: 320px;
+  }
+
+
+  .meditation-choice-image {
+    width: min(65vw, 240px);
+    height: min(65vw, 240px);
+  }
+
+
+  .meditation-choice-label {
+    margin-top: 15px;
+  }
+
+  .meditation-choice-label h2 {
+    font-size: 1.3rem;
+  }
+
+  .meditation-choice-label p {
+    font-size: 0.95rem;
+  }
+
+}
+/* =========================================
+   MOBILE — MEDITATION LANDING + GALLERIES
+========================================= */
+
+@media screen and (max-width: 700px) {
+
+  /* =========================================
+     MEDITATION LANDING
+  ========================================= */
+
+  .meditation-landing {
+    min-height: 100svh;
+    height: auto;
+
+    background-size: cover;
+    background-position: center;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .meditation-landing-container {
+    width: 100%;
+    min-height: 100svh;
+    height: auto;
+
+    padding:
+      70px
+      24px
+      90px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+  }
+
+  .meditation-landing-text {
+    position: static;
+
+    top: auto;
+    left: auto;
+
+    transform: none;
+
+    width: 100%;
+    max-width: 350px;
+
+    margin: 0 auto;
+
+    text-align: center;
+  }
+
+  .meditation-landing-text p {
+    margin: 0;
+
+    font-size: 1.3rem;
+    line-height: 1.5;
+  }
+
+  .meditation-landing-buttons {
+    position: static;
+
+    left: auto;
+    bottom: auto;
+
+    transform: none;
+
+    margin-top: 42px;
+
+    justify-content: center;
+  }
+
+  .meditation-landing-buttons .learn-btn {
+    width: 110px;
+  }
+
+
+  /* =========================================
+     MEDITATION GALLERY
+  ========================================= */
+
+  .meditation-gallery {
+    min-height: 100svh;
+    height: 100svh;
+
+    background-size: cover;
+    background-position: center;
+
+    overflow: hidden;
+  }
+
+
+  /* MENU */
+
+  .menu-button {
+    top: 18px;
+    right: 18px;
+  }
+
+  .menu-button img {
+    width: 50px;
+  }
+
+
+  /* CAROUSEL */
+
+  .carousel-container {
+    top: 42%;
+    left: 50%;
+
+    transform:
+      translate(-50%, -50%);
+
+    width: 100%;
+    height: 300px;
+  }
+
+
+  /* HIDE SIDE PREVIEWS */
+
+  .left-image,
+  .right-image {
+    display: none;
+  }
+
+
+  /* CENTER IMAGE */
+
+  .active-image {
+    width: min(66vw, 270px);
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+      translate(-50%, -50%);
+  }
+
+
+  /* LARGE SIDE ARROWS */
+
+  .left-nav {
+    left: 8px;
+    top: 42%;
+  }
+
+  .right-nav {
+    right: 8px;
+    top: 42%;
+  }
+
+  .gallery-nav img {
+    width: 50px;
+  }
+
+
+  /* TITLE */
+
+  .gallery-title {
+    top: 67%;
+
+    width: 90%;
+
+    font-size: 1.6rem;
+
+    text-align: center;
+  }
+
+
+  /* MAIN CONTROLS */
+
+  .bottom-controls {
+    top: 78%;
+
+    gap: 13px;
+  }
+
+  .bottom-controls img {
+    width: 40px;
+  }
+
+  .big-icon {
+    width: 54px !important;
+  }
+
+
+  /* SOUND */
+
+  .sound-controls {
+    top: 88%;
+
+    gap: 10px;
+  }
+
+  .sound-controls img {
+    width: 38px;
+  }
+
+}
+
+
+/* =========================================
+   VERY SMALL PHONE
+========================================= */
+
+@media screen and (max-width: 420px) {
+
+  /* LANDING */
+
+  .meditation-landing-container {
+    padding:
+      55px
+      22px
+      75px;
+  }
+
+  .meditation-landing-text {
+    max-width: 330px;
+  }
+
+  .meditation-landing-text p {
+    font-size: 1.15rem;
+  }
+
+
+  /* GALLERY */
+
+  .menu-button {
+    top: 14px;
+    right: 14px;
+  }
+
+  .menu-button img {
+    width: 46px;
+  }
+
+  .active-image {
+    width: 64vw;
+  }
+
+  .left-nav {
+    left: 5px;
+  }
+
+  .right-nav {
+    right: 5px;
+  }
+
+  .gallery-nav img {
+    width: 44px;
+  }
+
+  .gallery-title {
+    font-size: 1.45rem;
+  }
+
+  .bottom-controls {
+    gap: 11px;
+  }
+
+  .bottom-controls img {
+    width: 38px;
+  }
+
+  .big-icon {
+    width: 50px !important;
+  }
+
+  .sound-controls img {
+    width: 36px;
+  }
+
+}
+/* =========================================
+   MOBILE CAROUSEL CLICK FIX
+========================================= */
+
+@media screen and (max-width: 700px) {
+
+  .meditation-nav-button {
+    z-index: 50;
+  }
+
+  .left-nav,
+  .right-nav {
+    z-index: 50;
+  }
+
+  .carousel-container {
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .active-image {
+    pointer-events: auto;
+  }
+
+}

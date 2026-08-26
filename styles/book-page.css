@@ -1,0 +1,751 @@
+/* =========================================
+   BASIC PAGE SETTINGS
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+
+/* =========================================
+   BOOK GALLERY BACKGROUND
+========================================= */
+
+.book-gallery-body {
+  width: 100%;
+  height: 100vh;
+
+  background-image:
+    url("../assets/images/backgrounds/book-gallery.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+}
+
+
+/* =========================================
+   GALLERY PAGE
+========================================= */
+
+.gallery-page {
+  position: relative;
+
+  width: 100%;
+  height: 100vh;
+
+  overflow: hidden;
+}
+
+
+/* =========================================
+   MENU BUTTON
+========================================= */
+
+.menu-link {
+  position: absolute;
+
+  top: 26px;
+  right: 32px;
+
+  z-index: 20;
+}
+
+.menu-btn {
+  display: block;
+
+  width: 64px;
+  height: auto;
+
+  cursor: pointer;
+
+  opacity: 0.92;
+
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease,
+    filter 0.25s ease;
+}
+
+.menu-btn:hover {
+  opacity: 1;
+
+  transform: scale(1.07);
+
+  filter:
+    drop-shadow(
+      0 0 12px rgba(255, 255, 255, 0.35)
+    );
+}
+
+
+/* =========================================
+   BOOK AREA
+========================================= */
+
+.books-wrapper {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+}
+
+
+/* =========================================
+   GENERAL BOOK STYLE
+========================================= */
+
+.book {
+  position: absolute;
+
+  top: 47%;
+
+  display: block;
+
+  height: auto;
+
+  object-fit: contain;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease,
+    filter 0.35s ease;
+}
+
+
+/* =========================================
+   LEFT BOOK
+========================================= */
+
+.left-book {
+  left: 27%;
+
+  width: clamp(170px, 18vw, 250px);
+
+  transform:
+    translate(-50%, -50%)
+    scale(0.9);
+
+  opacity: 0.58;
+
+  z-index: 1;
+}
+
+
+/* =========================================
+   ACTIVE CENTER BOOK
+========================================= */
+
+.active-book-link {
+  position: static;
+}
+
+.active-book {
+  left: 50%;
+
+  width: clamp(240px, 26vw, 360px);
+
+  transform:
+    translate(-50%, -50%);
+
+  opacity: 1;
+
+  z-index: 4;
+
+  filter:
+    drop-shadow(
+      0 8px 20px rgba(62, 35, 72, 0.22)
+    );
+}
+
+
+/* =========================================
+   RIGHT BOOK
+========================================= */
+
+.right-book {
+  left: 73%;
+
+  width: clamp(170px, 18vw, 250px);
+
+  transform:
+    translate(-50%, -50%)
+    scale(0.9);
+
+  opacity: 0.58;
+
+  z-index: 1;
+}
+
+
+/* =========================================
+   BOOK HOVER EFFECTS
+========================================= */
+
+.left-book:hover,
+.right-book:hover {
+  opacity: 0.82;
+
+  transform:
+    translate(-50%, -50%)
+    scale(0.95);
+
+  filter:
+    drop-shadow(
+      0 8px 16px rgba(255, 255, 255, 0.25)
+    );
+}
+
+.active-book:hover {
+  transform:
+    translate(-50%, -50%)
+    scale(1.025);
+
+  filter:
+    drop-shadow(
+      0 10px 24px rgba(62, 35, 72, 0.3)
+    );
+}
+
+
+/* =========================================
+   LARGE SIDE NAVIGATION
+========================================= */
+
+.gallery-control {
+  position: absolute;
+
+  top: 47%;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  transform: translateY(-50%);
+
+  cursor: pointer;
+
+  z-index: 10;
+}
+
+.gallery-control-left {
+  left: clamp(28px, 7vw, 130px);
+}
+
+.gallery-control-right {
+  right: clamp(28px, 7vw, 130px);
+}
+
+.big-nav {
+  display: block;
+
+  width: clamp(68px, 7vw, 100px);
+  height: auto;
+
+  opacity: 0.9;
+
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease,
+    filter 0.25s ease;
+}
+
+.gallery-control:hover .big-nav {
+  opacity: 1;
+
+  transform: scale(1.07);
+
+  filter:
+    drop-shadow(
+      0 0 12px rgba(255, 255, 255, 0.35)
+    );
+}
+
+
+/* =========================================
+   BOTTOM NAVIGATION
+========================================= */
+
+.bottom-gallery-controls {
+  position: absolute;
+
+  left: 50%;
+  bottom: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 24px;
+
+  transform: translateX(-50%);
+
+  z-index: 15;
+}
+
+.bottom-gallery-controls a {
+  display: block;
+}
+
+.small-nav {
+  display: block;
+
+  width: 58px;
+  height: auto;
+
+  cursor: pointer;
+
+  opacity: 0.92;
+
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease,
+    filter 0.25s ease;
+}
+
+.small-nav:hover {
+  opacity: 1;
+
+  transform: scale(1.08);
+
+  filter:
+    drop-shadow(
+      0 0 10px rgba(255, 255, 255, 0.35)
+    );
+}
+
+
+/* =========================================
+   INDIVIDUAL BOOK PAGE
+========================================= */
+
+.book-page-body {
+  width: 100%;
+  height: 100vh;
+
+  background-image:
+    url("../assets/images/backgrounds/book-gallery.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+}
+
+.book-page {
+  position: relative;
+
+  width: 100%;
+  height: 100vh;
+
+  overflow: hidden;
+}
+
+
+/* =========================================
+   BOOK COVER — LEFT SIDE
+========================================= */
+
+.book-cover {
+  position: absolute;
+
+  top: 48%;
+  left: 23%;
+
+  width: clamp(220px, 24vw, 320px);
+  height: auto;
+
+  transform: translate(-50%, -50%);
+
+  object-fit: contain;
+
+  z-index: 2;
+}
+
+
+/* =========================================
+   INNER SPREAD — RIGHT SIDE
+========================================= */
+
+.book-spread {
+  position: absolute;
+
+  top: 48%;
+  left: 67%;
+
+  width: clamp(420px, 45vw, 620px);
+  height: auto;
+
+  transform: translate(-50%, -50%);
+
+  object-fit: contain;
+
+  z-index: 1;
+}
+
+
+/* =========================================
+   INDIVIDUAL BOOK BOTTOM CONTROLS
+========================================= */
+
+.bottom-controls {
+  position: absolute;
+
+  left: 50%;
+  bottom: 26px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 22px;
+
+  transform: translateX(-50%);
+
+  z-index: 10;
+}
+
+.nav-btn,
+.media-btn {
+  display: block;
+
+  width: 56px;
+  height: auto;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+.nav-btn:hover,
+.media-btn:hover {
+  transform: scale(1.08);
+
+  filter:
+    drop-shadow(
+      0 0 10px rgba(255, 255, 255, 0.3)
+    );
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media screen and (max-width: 1000px) {
+
+  .left-book {
+    left: 25%;
+    width: 190px;
+  }
+
+  .active-book {
+    width: 285px;
+  }
+
+  .right-book {
+    left: 75%;
+    width: 190px;
+  }
+
+  .gallery-control-left {
+    left: 25px;
+  }
+
+  .gallery-control-right {
+    right: 25px;
+  }
+
+  .big-nav {
+    width: 72px;
+  }
+
+  .book-cover {
+    left: 24%;
+    width: 250px;
+  }
+
+  .book-spread {
+    left: 68%;
+    width: 470px;
+  }
+}
+/* =========================================
+   MOBILE — BOOK GALLERY
+========================================= */
+
+@media screen and (max-width: 700px) {
+
+  .book-gallery-body {
+    min-height: 100svh;
+    height: auto;
+
+    background-size: cover;
+    background-position: center;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+
+  .gallery-page {
+    width: 100%;
+    min-height: 100svh;
+    height: 100svh;
+
+    overflow: hidden;
+  }
+
+
+  /* MENU */
+
+  .menu-link {
+    top: 18px;
+    right: 18px;
+  }
+
+  .menu-btn {
+    width: 50px;
+  }
+
+
+  /* SIDE BOOKS */
+
+  .left-book,
+  .right-book {
+    display: none;
+  }
+
+
+  /* ACTIVE BOOK */
+
+  .active-book {
+    top: 46%;
+    left: 50%;
+
+    width: min(64vw, 270px);
+
+    transform:
+      translate(-50%, -50%);
+  }
+
+
+  /* LARGE ARROWS */
+
+  .gallery-control {
+    top: 47%;
+  }
+
+  .gallery-control-left {
+    left: 8px;
+  }
+
+  .gallery-control-right {
+    right: 8px;
+  }
+
+  .big-nav {
+    width: 50px;
+  }
+
+
+  /* TOUCH */
+
+  .gallery-control:hover .big-nav,
+  .active-book:hover {
+    filter: none;
+  }
+
+}
+
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media screen and (max-width: 420px) {
+
+  .menu-link {
+    top: 14px;
+    right: 14px;
+  }
+
+  .menu-btn {
+    width: 46px;
+  }
+
+  .active-book {
+    width: 62vw;
+  }
+
+  .gallery-control-left {
+    left: 5px;
+  }
+
+  .gallery-control-right {
+    right: 5px;
+  }
+
+  .big-nav {
+    width: 44px;
+  }
+
+}
+/* =========================================
+   MOBILE — INDIVIDUAL BOOK PAGE
+========================================= */
+
+@media screen and (max-width: 700px) {
+
+  .book-page-body {
+    min-height: 100svh;
+    height: auto;
+
+    background-size: cover;
+    background-position: center;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+
+  .book-page {
+    width: 100%;
+    min-height: 100svh;
+    height: auto;
+
+    padding:
+      85px
+      18px
+      105px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 28px;
+
+    overflow: visible;
+  }
+
+
+  /* BOOK COVER */
+
+  .book-cover {
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    width: min(62vw, 260px);
+
+    transform: none;
+
+    margin: 0 auto;
+  }
+
+
+  /* BOOK SPREAD */
+
+  .book-spread {
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    width: min(94vw, 540px);
+
+    transform: none;
+
+    margin: 0 auto;
+  }
+
+
+  /* BOTTOM CONTROLS */
+
+  .bottom-controls {
+    position: relative;
+
+    left: auto;
+    bottom: auto;
+
+    transform: none;
+
+    margin-top: 8px;
+
+    padding-bottom: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+  }
+
+
+  .nav-btn,
+  .media-btn {
+    width: 48px;
+  }
+
+}
+
+
+/* =========================================
+   VERY SMALL PHONES — BOOK PAGE
+========================================= */
+
+@media screen and (max-width: 420px) {
+
+  .book-page {
+    padding:
+      75px
+      14px
+      90px;
+
+    gap: 22px;
+  }
+
+
+  .book-cover {
+    width: min(60vw, 235px);
+  }
+
+
+  .book-spread {
+    width: 96vw;
+  }
+
+
+  .bottom-controls {
+    gap: 13px;
+  }
+
+
+  .nav-btn,
+  .media-btn {
+    width: 44px;
+  }
+
+}
+
+
