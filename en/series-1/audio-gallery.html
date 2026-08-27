@@ -154,7 +154,7 @@
       </button>
 
 
-      <!-- BOOK SPREAD PAGE -->
+      <!-- BOOK -->
 
       <button
         type="button"
@@ -206,7 +206,7 @@
     </div>
 
 
-    <!-- HIDDEN AUDIO PLAYER -->
+    <!-- AUDIO PLAYER -->
 
     <audio
       id="audiobookPlayer"
@@ -220,7 +220,9 @@
 
 
   <script>
+
     const audiobooks = [
+
       {
         title: "The Secret Glow",
         cover: "../../assets/images/books/secret-garden.jpg",
@@ -248,16 +250,11 @@
         audio: "../../assets/music/books/book-4-1.mp3",
         bookPage: "same-hearts-book.html"
       }
+
     ];
 
 
-    /*
-      Read the selected book from the URL.
-
-      Example:
-      audio-gallery.html?book=1
-      audio-gallery.html?book=2
-    */
+    /* GET BOOK FROM URL */
 
     const urlParameters =
       new URLSearchParams(window.location.search);
@@ -273,6 +270,8 @@
         ? requestedBook - 1
         : 0;
 
+
+    /* ELEMENTS */
 
     const leftAudiobookCover =
       document.getElementById("leftAudiobookCover");
@@ -311,32 +310,57 @@
       document.getElementById("bookButton");
 
 
+    /* PREVIOUS BOOK */
+
     function getPreviousIndex() {
+
       return (
-        currentAudiobookIndex - 1 + audiobooks.length
+        currentAudiobookIndex -
+        1 +
+        audiobooks.length
       ) % audiobooks.length;
+
     }
 
+
+    /* NEXT BOOK */
 
     function getNextIndex() {
+
       return (
-        currentAudiobookIndex + 1
+        currentAudiobookIndex +
+        1
       ) % audiobooks.length;
+
     }
 
+
+    /* CURRENT BOOK */
 
     function getSelectedAudiobook() {
-      return audiobooks[currentAudiobookIndex];
+
+      return audiobooks[
+        currentAudiobookIndex
+      ];
+
     }
 
+
+    /* STOP AUDIO */
 
     function stopAndResetAudio() {
+
       audiobookPlayer.pause();
+
       audiobookPlayer.currentTime = 0;
+
     }
 
 
+    /* UPDATE URL */
+
     function updatePageAddress() {
+
       const selectedBookNumber =
         currentAudiobookIndex + 1;
 
@@ -348,22 +372,32 @@
         "",
         newAddress
       );
+
     }
 
 
+    /* UPDATE GALLERY */
+
     function updateAudiobookGallery() {
+
       const previousAudiobook =
-        audiobooks[getPreviousIndex()];
+        audiobooks[
+          getPreviousIndex()
+        ];
 
       const currentAudiobook =
         getSelectedAudiobook();
 
       const nextAudiobook =
-        audiobooks[getNextIndex()];
+        audiobooks[
+          getNextIndex()
+        ];
 
 
       stopAndResetAudio();
 
+
+      /* LEFT */
 
       leftAudiobookCover.src =
         previousAudiobook.cover;
@@ -372,12 +406,16 @@
         previousAudiobook.title;
 
 
+      /* CENTER */
+
       mainAudiobookCover.src =
         currentAudiobook.cover;
 
       mainAudiobookCover.alt =
         currentAudiobook.title;
 
+
+      /* RIGHT */
 
       rightAudiobookCover.src =
         nextAudiobook.cover;
@@ -386,11 +424,15 @@
         nextAudiobook.title;
 
 
+      /* AUDIO */
+
       audiobookPlayer.src =
         currentAudiobook.audio;
 
       audiobookPlayer.load();
 
+
+      /* BUTTON LABELS */
 
       meditationButton.setAttribute(
         "aria-label",
@@ -405,65 +447,97 @@
 
 
       updatePageAddress();
+
     }
 
+
+    /* PREVIOUS */
 
     function showPreviousAudiobook() {
+
       currentAudiobookIndex =
         (
-          currentAudiobookIndex - 1 + audiobooks.length
+          currentAudiobookIndex -
+          1 +
+          audiobooks.length
         ) % audiobooks.length;
 
       updateAudiobookGallery();
+
     }
 
+
+    /* NEXT */
 
     function showNextAudiobook() {
+
       currentAudiobookIndex =
         (
-          currentAudiobookIndex + 1
+          currentAudiobookIndex +
+          1
         ) % audiobooks.length;
 
       updateAudiobookGallery();
+
     }
 
 
+    /* PLAY */
+
     async function playSelectedAudiobook() {
+
       audiobookPlayer.muted = false;
 
       if (audiobookPlayer.volume === 0) {
+
         audiobookPlayer.volume = 1;
+
       }
 
+
       try {
+
         await audiobookPlayer.play();
 
       } catch (error) {
+
         console.error(
           "The audiobook sample could not be played:",
           error
         );
+
       }
+
     }
 
 
+    /* OPEN BOOK */
+
     function openSelectedBook() {
+
       const selectedBook =
         getSelectedAudiobook();
 
       window.location.href =
         selectedBook.bookPage;
+
     }
 
 
+    /* OPEN MEDITATION */
+
     function openSelectedMeditation() {
+
       const selectedBookNumber =
         currentAudiobookIndex + 1;
 
       window.location.href =
         `meditation-gallery.html?book=${selectedBookNumber}`;
+
     }
 
+
+    /* BUTTON EVENTS */
 
     previousAudiobookButton.addEventListener(
       "click",
@@ -504,8 +578,10 @@
     soundOnButton.addEventListener(
       "click",
       function () {
+
         audiobookPlayer.muted = false;
         audiobookPlayer.volume = 1;
+
       }
     );
 
@@ -513,7 +589,9 @@
     muteButton.addEventListener(
       "click",
       function () {
+
         audiobookPlayer.muted = true;
+
       }
     );
 
@@ -530,31 +608,45 @@
     );
 
 
+    /* KEYBOARD CONTROLS */
+
     document.addEventListener(
       "keydown",
       function (event) {
 
         if (event.key === "ArrowLeft") {
+
           showPreviousAudiobook();
+
         }
 
+
         if (event.key === "ArrowRight") {
+
           showNextAudiobook();
+
         }
+
 
         if (
           event.code === "Space" &&
           event.target.tagName !== "BUTTON"
         ) {
+
           event.preventDefault();
+
           playSelectedAudiobook();
+
         }
 
       }
     );
 
 
+    /* INITIALIZE */
+
     updateAudiobookGallery();
+
   </script>
 
 </body>

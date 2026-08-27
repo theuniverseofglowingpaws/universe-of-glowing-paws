@@ -232,59 +232,70 @@
 
 
   <script>
+
     const meditations = [
+
       {
         title: "The Secret Glow",
+
         image:
           "../../assets/images/meditations/secret-garden-meditation.jpg",
+
         audio:
           "../../assets/music/book-1-meditation.mp3",
+
         bookPage:
           "secret-garden-book.html"
       },
 
+
       {
         title: "Brave Dreams",
+
         image:
           "../../assets/images/meditations/brave-dreams-meditation.jpg",
+
         audio:
           "../../assets/music/book-2-meditation.mp3",
+
         bookPage:
           "brave-dreams-book.html"
       },
 
+
       {
         title: "The Thankful Mistake",
+
         image:
           "../../assets/images/meditations/thankful-mistake-meditation.jpg",
+
         audio:
           "../../assets/music/book-3-meditation.mp3",
+
         bookPage:
           "thankful-mistake-book.html"
       },
 
+
       {
         title: "Same Heart Walk",
+
         image:
           "../../assets/images/meditations/same-hearts-meditation.jpg",
+
         audio:
           "../../assets/music/book-4-meditation.mp3",
+
         bookPage:
           "same-hearts-book.html"
       }
+
     ];
 
 
-    /*
-      Read the selected book from the URL.
-
-      Examples:
-      meditation-gallery.html?book=1
-      meditation-gallery.html?book=2
-    */
-
     const urlParameters =
       new URLSearchParams(window.location.search);
+
 
     const requestedBook =
       Number(urlParameters.get("book"));
@@ -294,116 +305,187 @@
       Number.isInteger(requestedBook) &&
       requestedBook >= 1 &&
       requestedBook <= meditations.length
+
         ? requestedBook - 1
+
         : 0;
 
 
     const leftMeditationImage =
-      document.getElementById("leftMeditationImage");
+      document.getElementById(
+        "leftMeditationImage"
+      );
+
 
     const activeMeditationImage =
-      document.getElementById("activeMeditationImage");
+      document.getElementById(
+        "activeMeditationImage"
+      );
+
 
     const rightMeditationImage =
-      document.getElementById("rightMeditationImage");
+      document.getElementById(
+        "rightMeditationImage"
+      );
+
 
     const meditationTitle =
-      document.getElementById("meditationTitle");
+      document.getElementById(
+        "meditationTitle"
+      );
+
 
     const meditationPlayer =
-      document.getElementById("meditationPlayer");
+      document.getElementById(
+        "meditationPlayer"
+      );
+
 
     const previousMeditationButton =
-      document.getElementById("previousMeditationButton");
+      document.getElementById(
+        "previousMeditationButton"
+      );
+
 
     const nextMeditationButton =
-      document.getElementById("nextMeditationButton");
+      document.getElementById(
+        "nextMeditationButton"
+      );
+
 
     const audiobookButton =
-      document.getElementById("audiobookButton");
+      document.getElementById(
+        "audiobookButton"
+      );
+
 
     const playButton =
-      document.getElementById("playButton");
+      document.getElementById(
+        "playButton"
+      );
+
 
     const stopButton =
-      document.getElementById("stopButton");
+      document.getElementById(
+        "stopButton"
+      );
+
 
     const bookButton =
-      document.getElementById("bookButton");
+      document.getElementById(
+        "bookButton"
+      );
+
 
     const soundOnButton =
-      document.getElementById("soundOnButton");
+      document.getElementById(
+        "soundOnButton"
+      );
+
 
     const muteButton =
-      document.getElementById("muteButton");
+      document.getElementById(
+        "muteButton"
+      );
 
 
     function getPreviousIndex() {
+
       return (
-        currentMeditationIndex - 1 + meditations.length
+        currentMeditationIndex -
+        1 +
+        meditations.length
       ) % meditations.length;
+
     }
 
 
     function getNextIndex() {
+
       return (
-        currentMeditationIndex + 1
+        currentMeditationIndex +
+        1
       ) % meditations.length;
+
     }
 
 
     function getSelectedMeditation() {
-      return meditations[currentMeditationIndex];
+
+      return meditations[
+        currentMeditationIndex
+      ];
+
     }
 
 
     function stopAndResetMeditation() {
+
       meditationPlayer.pause();
+
       meditationPlayer.currentTime = 0;
+
     }
 
 
     function loadSelectedMeditation() {
+
       const selectedMeditation =
         getSelectedMeditation();
 
+
       stopAndResetMeditation();
+
 
       meditationPlayer.src =
         selectedMeditation.audio;
 
+
       meditationPlayer.load();
+
     }
 
 
     function updatePageAddress() {
+
       const selectedBookNumber =
         currentMeditationIndex + 1;
 
+
       const newAddress =
         `${window.location.pathname}?book=${selectedBookNumber}`;
+
 
       window.history.replaceState(
         {},
         "",
         newAddress
       );
+
     }
 
 
     function updateMeditationGallery() {
+
       const previousMeditation =
-        meditations[getPreviousIndex()];
+        meditations[
+          getPreviousIndex()
+        ];
+
 
       const currentMeditation =
         getSelectedMeditation();
 
+
       const nextMeditation =
-        meditations[getNextIndex()];
+        meditations[
+          getNextIndex()
+        ];
 
 
       leftMeditationImage.src =
         previousMeditation.image;
+
 
       leftMeditationImage.alt =
         previousMeditation.title;
@@ -412,12 +494,14 @@
       activeMeditationImage.src =
         currentMeditation.image;
 
+
       activeMeditationImage.alt =
         currentMeditation.title;
 
 
       rightMeditationImage.src =
         nextMeditation.image;
+
 
       rightMeditationImage.alt =
         nextMeditation.title;
@@ -440,64 +524,93 @@
 
 
       loadSelectedMeditation();
+
+
       updatePageAddress();
+
     }
 
 
     function showPreviousMeditation() {
+
       currentMeditationIndex =
         (
-          currentMeditationIndex - 1 + meditations.length
+          currentMeditationIndex -
+          1 +
+          meditations.length
         ) % meditations.length;
 
+
       updateMeditationGallery();
+
     }
 
 
     function showNextMeditation() {
+
       currentMeditationIndex =
         (
-          currentMeditationIndex + 1
+          currentMeditationIndex +
+          1
         ) % meditations.length;
 
+
       updateMeditationGallery();
+
     }
 
 
     async function playSelectedMeditation() {
+
       meditationPlayer.muted = false;
 
-      if (meditationPlayer.volume === 0) {
+
+      if (
+        meditationPlayer.volume === 0
+      ) {
+
         meditationPlayer.volume = 1;
+
       }
 
+
       try {
+
         await meditationPlayer.play();
 
       } catch (error) {
+
         console.error(
           "The meditation sample could not be played:",
           error
         );
+
       }
+
     }
 
 
     function openSelectedBook() {
+
       const selectedMeditation =
         getSelectedMeditation();
 
+
       window.location.href =
         selectedMeditation.bookPage;
+
     }
 
 
     function openSelectedAudiobook() {
+
       const selectedBookNumber =
         currentMeditationIndex + 1;
 
+
       window.location.href =
         `audio-gallery.html?book=${selectedBookNumber}`;
+
     }
 
 
@@ -540,8 +653,11 @@
     soundOnButton.addEventListener(
       "click",
       function () {
+
         meditationPlayer.muted = false;
+
         meditationPlayer.volume = 1;
+
       }
     );
 
@@ -549,7 +665,9 @@
     muteButton.addEventListener(
       "click",
       function () {
+
         meditationPlayer.muted = true;
+
       }
     );
 
@@ -570,20 +688,33 @@
       "keydown",
       function (event) {
 
-        if (event.key === "ArrowLeft") {
+        if (
+          event.key === "ArrowLeft"
+        ) {
+
           showPreviousMeditation();
+
         }
 
-        if (event.key === "ArrowRight") {
+
+        if (
+          event.key === "ArrowRight"
+        ) {
+
           showNextMeditation();
+
         }
+
 
         if (
           event.code === "Space" &&
           event.target.tagName !== "BUTTON"
         ) {
+
           event.preventDefault();
+
           playSelectedMeditation();
+
         }
 
       }
@@ -591,6 +722,7 @@
 
 
     updateMeditationGallery();
+
   </script>
 
 </body>

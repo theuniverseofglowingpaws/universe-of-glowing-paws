@@ -12,7 +12,7 @@
 
   <link
     rel="stylesheet"
-    href="../../styles/book-page.css">
+    href="/styles/book-page.css">
 </head>
 
 <body class="book-gallery-body">
@@ -22,12 +22,12 @@
     <!-- MENU BUTTON -->
 
     <a
-      href="../home.html"
+      href="/en/home.html"
       class="menu-link"
       aria-label="Return to the main menu">
 
       <img
-        src="../../assets/images/icons/menu.gif"
+        src="/assets/images/icons/menu.gif"
         alt="Menu"
         class="menu-btn">
 
@@ -43,7 +43,7 @@
       aria-label="Previous book">
 
       <img
-        src="../../assets/images/icons/back-big.gif"
+        src="/assets/images/icons/back-big.gif"
         alt=""
         class="big-nav">
 
@@ -59,7 +59,7 @@
       aria-label="Next book">
 
       <img
-        src="../../assets/images/icons/next-big.gif"
+        src="/assets/images/icons/next-big.gif"
         alt=""
         class="big-nav">
 
@@ -111,27 +111,33 @@
 
 
   <script>
+
     const books = [
+
       {
         title: "The Secret Glow",
-        cover: "../../assets/images/books/secret-garden.jpg",
+        cover: "/assets/images/books/secret-garden.jpg",
         page: "secret-garden-book.html"
       },
+
       {
         title: "Luna's Brave Dreams",
-        cover: "../../assets/images/books/brave-dreams.jpg",
+        cover: "/assets/images/books/brave-dreams.jpg",
         page: "brave-dreams-book.html"
       },
+
       {
         title: "Velcro's Thankful Mistake",
-        cover: "../../assets/images/books/thankful-mistake.jpg",
+        cover: "/assets/images/books/thankful-mistake.jpg",
         page: "thankful-mistake-book.html"
       },
+
       {
         title: "Velcro's Same Heart Walk",
-        cover: "../../assets/images/books/same-hearts.jpg",
+        cover: "/assets/images/books/same-hearts.jpg",
         page: "same-hearts-book.html"
       }
+
     ];
 
 
@@ -158,20 +164,25 @@
 
 
     function getPreviousIndex() {
+
       return (
         currentBookIndex - 1 + books.length
       ) % books.length;
+
     }
 
 
     function getNextIndex() {
+
       return (
         currentBookIndex + 1
       ) % books.length;
+
     }
 
 
     function updateCarousel() {
+
       const previousBook =
         books[getPreviousIndex()];
 
@@ -182,12 +193,16 @@
         books[getNextIndex()];
 
 
+      /* LEFT BOOK */
+
       leftBook.src =
         previousBook.cover;
 
       leftBook.alt =
         previousBook.title;
 
+
+      /* CENTER BOOK */
 
       activeBook.src =
         currentBook.cover;
@@ -204,33 +219,42 @@
       );
 
 
+      /* RIGHT BOOK */
+
       rightBook.src =
         nextBook.cover;
 
       rightBook.alt =
         nextBook.title;
+
     }
 
 
     function showPreviousBook() {
+
       currentBookIndex =
         (
           currentBookIndex - 1 + books.length
         ) % books.length;
 
       updateCarousel();
+
     }
 
 
     function showNextBook() {
+
       currentBookIndex =
         (
           currentBookIndex + 1
         ) % books.length;
 
       updateCarousel();
+
     }
 
+
+    /* PREVIOUS BUTTON */
 
     previousBookButton.addEventListener(
       "click",
@@ -238,11 +262,15 @@
     );
 
 
+    /* NEXT BUTTON */
+
     nextBookButton.addEventListener(
       "click",
       showNextBook
     );
 
+
+    /* CLICK LEFT BOOK */
 
     leftBook.addEventListener(
       "click",
@@ -250,29 +278,41 @@
     );
 
 
+    /* CLICK RIGHT BOOK */
+
     rightBook.addEventListener(
       "click",
       showNextBook
     );
 
 
+    /* KEYBOARD NAVIGATION */
+
     document.addEventListener(
       "keydown",
       function (event) {
 
         if (event.key === "ArrowLeft") {
+
           showPreviousBook();
+
         }
 
+
         if (event.key === "ArrowRight") {
+
           showNextBook();
+
         }
 
       }
     );
 
 
+    /* INITIAL LOAD */
+
     updateCarousel();
+
   </script>
 
 </body>
