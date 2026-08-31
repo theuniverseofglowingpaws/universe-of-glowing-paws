@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+<title>Blog | The Universe of Glowing Paws</title>
+
+<meta
+    name="description"
+    content="Gentle stories, reflections, discoveries and behind-the-scenes moments from The Universe of Glowing Paws.">
+
+<link
+    rel="stylesheet"
+    href="../../../../styles/style.css">
+
+<style>
+
+    /* =========================================
+       GLOWING PAWS BLOG
+    ========================================= */
+
+    .blog-page {
+        min-height: 100vh;
+
+        padding:
+            70px
+            30px
+            100px;
+
+        background-image:
+            url("../../../../assets/images/backgrounds/background-home.jpg");
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+
+        position: relative;
+
+        overflow-x: hidden;
+    }
+
+
+    /* =========================================
+       SOFT ATMOSPHERIC LAYER
+    ========================================= */
+
+    .blog-page::before {
+        content: "";
+
+        position: fixed;
+
+        inset: 0;
+
+        background:
+            rgba(255, 255, 255, 0.18);
+
+        pointer-events: none;
+
+        z-index: 0;
+    }
+
+
+    /* =========================================
+       CONTAINER
+    ========================================= */
+
+    .blog-container {
+        position: relative;
+
+        z-index: 1;
+
+        width:
+            min(
+                920px,
+                100%
+            );
+
+        margin:
+            0
+            auto;
+    }
+
+
+    /* =========================================
+       HEADER
+    ========================================= */
+
+    .blog-header {
+        text-align: center;
+
+        max-width: 720px;
+
+        margin:
+            0
+            auto
+            55px;
+    }
+
+
+    .blog-header h1 {
+        margin: 0;
+
+        font-family:
+            'Nunito',
+            sans-serif;
+
+        font-weight: 200;
+
+        font-size:
+            clamp(
+                2rem,
+                5vw,
+                3.2rem
+            );
+
+        line-height: 1.25;
+
+        letter-spacing: 1px;
+
+        color:
+            rgba(
+                118,
+                75,
+                177,
+                0.92
+            );
+
+        text-shadow:
+            0 0 10px
+            rgba(
+                255,
+                255,
+                255,
+                0.55
+            );
+    }
+
+
+    .blog-header p {
+        margin:
+            18px
+            auto
+            0;
+
+        max-width: 650px;
+
+        font-family:
+            'Nunito',
+            sans-serif;
+
+        font-weight: 200;
+
+        font-size: 1.25rem;
+
+        line-height: 1.65;
+
+        letter-spacing: 0.4px;
+
+        color:
+            rgba(
+                103,
+                77,
+                128,
+                0.88
+            );
+
+        text-shadow:
+            0 0 8px
+            rgba(
+                255,
+                255,
+                255,
+                0.55
+            );
+    }
+
+
+    .blog-divider {
+        width: 70px;
+
+        height: 2px;
+
+        margin:
+            25px
+            auto
+            0;
+
+        background:
+            rgba(
+                150,
+                113,
+                181,
+                0.55
+            );
+
+        border-radius: 10px;
+    }
+
+
+    /* =========================================
+       BLOG POSTS
+    ========================================= */
+
+    .blog-posts {
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 30px;
+    }
+
+
+    .blog-card {
+        position: relative;
+
+        width: 100%;
+
+        padding:
+            42px
+            45px;
+
+        background:
+            rgba(
+                255,
+                255,
+                255,
+                0.72
+            );
+
+        border:
+            1px solid
+            rgba(
+                255,
+                255,
+                255,
+                0.72
+            );
+
+        border-radius: 30px;
+
+        box-shadow:
+            0 12px 40px
+            rgba(
+                102,
+                73,
+                128,
+                0.12
+            );
+
+        backdrop-filter:
+            blur(5px);
+
+        -webkit-backdrop-filter:
+            blur(5px);
+
+        transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
+    }
+
+
+    .blog-card:hover {
+        transform:
+            translateY(-4px);
+
+        box-shadow:
+            0 17px 45px
+            rgba(
+                102,
+                73,
+                128,
+                0.17
+            );
+    }
+
+
+    /* =========================================
+       CATEGORY
+    ========================================= */
+
+    .blog-card-category {
+        display: block;
+
+        margin-bottom: 13px;
+
+        font-family:
+            'Nunito',
+            sans-serif;
+
+        font-weight: 200;
+
+        font-size: 0.82rem;
+
+        letter-spacing: 2px;
+
+        text-transform: uppercase;
+
+        color:
+            rgba(
+                145,
+                103,
+                170,
+                0.82
+            );
+    }
+
+
+    /* =========================================
+       TITLE
+    ========================================= */
+
+    .blog-card h2 {
+        margin: 0;
+
+        font-family:
+            'Nunito',
+            sans-serif;
+
+        font-weight: 200;
+
+        font-size:
+            clamp(
+                1.7rem,
+                4vw,
+                2.35rem
+            );
+
+        line-height: 1.3;
+
+        letter-spacing: 0.7px;
+
+        color:
+            rgba(
+                101,
+                70,
+                135,
+                0.94
+            );
+
+        text-shadow:
+            0 0 7px
+            rgba(
+                255,
+                255,
+                255,
+                0.45
+            );
+    }
+
+
+    /* =========================================
+       EXCERPT
+    ========================================= */
+
+    .blog-card-excerpt {
+        margin:
+            18px
+            0
+            28px;
+
+        font-family:
+            'Nunito',
+            sans-serif;
+
+        font-weight: 200;
+
+        font-size: 1.08rem;
+
+        line-height: 1.8;
+
+        color:
+            rgba(
+                91,
+                76,
+                103,
+                0.88
+            );
+    }
+
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+
+    .blog-card-footer {
+        display: flex;
+
+        align-items: center;
+
+        justify-content:
+            space-between;
+
+        gap: 20px;
+
+        padding-top: 6px;
+    }
+
+
+    .blog-card-date {
+        font-family:
+            'Nunito',
+            sans-serif;
+
+        font-weight: 200;
+
+        font-size: 0.9rem;
+
+        color:
+            rgba(
+                112,
+                96,
+                122,
+                0.65
+            );
+    }
+
+
+    .blog-read-more {
+        font-family:
+            'Nunito',
+            sans-serif;
+
+        font-weight: 200;
+
+        font-size: 1rem;
+
+        letter-spacing: 0.4px;
+
+        color:
+            rgba(
+                112,
+                78,
+                145,
+                0.94
+            );
+
+        text-decoration: none;
+
+        transition:
+            transform 0.25s ease,
+            opacity 0.25s ease;
+    }
+
+
+    .blog-read-more:hover {
+        opacity: 1;
+
+        transform:
+            translateX(4px);
+    }
+
+
+    /* =========================================
+       LOADING / EMPTY / ERROR
+    ========================================= */
+
+    .blog-message {
+        width: 100%;
+
+        padding:
+            45px
+            25px;
+
+        text-align: center;
+
+        font-family:
+            'Nunito',
+            sans-serif;
+
+        font-weight: 200;
+
+        font-size: 1.1rem;
+
+        line-height: 1.7;
+
+        color:
+            rgba(
+                101,
+                81,
+                116,
+                0.82
+            );
+
+        background:
+            rgba(
+                255,
+                255,
+                255,
+                0.58
+            );
+
+        border-radius: 28px;
+
+        backdrop-filter:
+            blur(4px);
+
+        -webkit-backdrop-filter:
+            blur(4px);
+    }
+
+
+    .blog-message.error {
+        color:
+            rgba(
+                128,
+                76,
+                94,
+                0.9
+            );
+    }
+
+
+    /* =========================================
+       PRIVATE CONTACT INVITATION
+    ========================================= */
+
+    .blog-invitation {
+        max-width: 700px;
+
+        margin:
+            65px
+            auto
+            0;
+
+        padding:
+            35px;
+
+        text-align: center;
+
+        background:
+            rgba(
+                248,
+                240,
+                251,
+                0.66
+            );
+
+        border:
+            1px solid
+            rgba(
+                255,
+                255,
+                255,
+                0.72
+            );
+
+        border-radius: 30px;
+
+        box-shadow:
+            0 10px 35px
+            rgba(
+                102,
+                73,
+                128,
+                0.09
+            );
+
+        backdrop-filter:
+            blur(5px);
+
+        -webkit-backdrop-filter:
+            blur(5px);
+    }
+
+
+    .blog-invitation h2 {
+        margin: 0;
+
+        font-family:
+            'Nunito',
+            sans-serif;
+
+        font-weight: 200;
+
+        font-size: 1.55rem;
+
+        letter-spacing: 0.5px;
+
+        color:
+            rgba(
+                103,
+                75,
+                128,
+                0.92
+            );
+    }
+
+
+    .blog-invitation p {
+        margin:
+            13px
+            auto
+            0;
+
+        max-width: 560px;
+
+        font-family:
+            'Nunito',
+            sans-serif;
+
+        font-weight: 200;
+
+        font-size: 1rem;
+
+        line-height: 1.75;
+
+        color:
+            rgba(
+                91,
+                76,
+                103,
+                0.82
+            );
+    }
+
+
+    .blog-invitation a {
+        display: inline-block;
+
+        margin-top: 18px;
+
+        font-family:
+            'Nunito',
+            sans-serif;
+
+        font-weight: 200;
+
+        font-size: 1rem;
+
+        color:
+            rgba(
+                112,
+                78,
+                145,
+                0.94
+            );
+
+        text-decoration: none;
+
+        transition:
+            transform 0.25s ease,
+            opacity 0.25s ease;
+    }
+
+
+    .blog-invitation a:hover {
+        opacity: 1;
+
+        transform:
+            translateX(4px);
+    }
+
+
+    /* =========================================
+       MOBILE
+    ========================================= */
+
+    @media screen and (max-width: 768px) {
+
+        .blog-page {
+            min-height: 100vh;
+
+            padding:
+                45px
+                18px
+                70px;
+
+            background-attachment:
+                scroll;
+        }
+
+
+        .blog-header {
+            margin-bottom: 38px;
+        }
+
+
+        .blog-header h1 {
+            font-size: 2rem;
+
+            line-height: 1.3;
+        }
+
+
+        .blog-header p {
+            font-size: 1.1rem;
+
+            line-height: 1.65;
+        }
+
+
+        .blog-card {
+            padding:
+                30px
+                25px;
+
+            border-radius: 25px;
+        }
+
+
+        .blog-card h2 {
+            font-size: 1.65rem;
+        }
+
+
+        .blog-card-excerpt {
+            font-size: 1rem;
+
+            line-height: 1.75;
+        }
+
+
+        .blog-card-footer {
+            flex-direction: column;
+
+            align-items:
+                flex-start;
+
+            gap: 12px;
+        }
+
+
+        .blog-read-more {
+            font-size: 1rem;
+        }
+
+
+        .blog-invitation {
+            margin-top: 48px;
+
+            padding:
+                28px
+                22px;
+
+            border-radius: 25px;
+        }
+
+    }
+
+
+    /* =========================================
+       VERY SMALL PHONES
+    ========================================= */
+
+    @media screen and (max-width: 420px) {
+
+        .blog-page {
+            padding:
+                35px
+                14px
+                55px;
+        }
+
+
+        .blog-header h1 {
+            font-size: 1.75rem;
+        }
+
+
+        .blog-header p {
+            font-size: 1rem;
+        }
+
+
+        .blog-card {
+            padding:
+                25px
+                20px;
+        }
+
+
+        .blog-card h2 {
+            font-size: 1.5rem;
+        }
+
+    }
+
+</style>
+
+</head>
+
+<body>
+
+<main class="blog-page">
+
+    <div class="blog-container">
+
+
+        <!-- BLOG HEADER -->
+
+        <header class="blog-header">
+
+            <h1>
+                From the Universe of Glowing Paws
+            </h1>
+
+            <p>
+                A gentle little place for stories,
+                reflections, discoveries and moments
+                from our glowing world.
+            </p>
+
+            <div class="blog-divider"></div>
+
+        </header>
+
+
+        <!-- BLOG POSTS -->
+
+        <section
+            class="blog-posts"
+            id="blog-posts"
+            aria-label="Blog posts">
+
+            <div
+                class="blog-message"
+                id="blog-loading">
+
+                Gathering a few little stories...
+
+            </div>
+
+        </section>
+
+
+        <!-- PRIVATE CONTACT INVITATION -->
+
+        <section class="blog-invitation">
+
+            <h2>
+                Have a little thought to share?
+            </h2>
+
+            <p>
+                There are no public comments here
+                for now. But if something you read
+                makes you want to say hello, you are
+                always welcome to reach out privately.
+            </p>
+
+            <a href="/en/contact.html">
+                Come say hello →
+            </a>
+
+        </section>
+
+
+    </div>
+
+</main>
+
+
+<!-- BLOG SCRIPT -->
+
+<script>
+
+    const BLOG_API_URL =
+        "https://glowing-paws-blog.blankad-horvath.workers.dev/api/posts";
+
+
+    const postsContainer =
+        document.getElementById("blog-posts");
+
+
+    const loadingMessage =
+        document.getElementById("blog-loading");
+
+
+    /* =========================================
+       DATE
+    ========================================= */
+
+    function formatDate(dateValue) {
+
+        if (!dateValue) {
+            return "";
+        }
+
+        const date =
+            new Date(dateValue);
+
+        if (
+            Number.isNaN(
+                date.getTime()
+            )
+        ) {
+            return "";
+        }
+
+        return new Intl.DateTimeFormat(
+            "en",
+            {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            }
+        ).format(date);
+
+    }
+
+
+    /* =========================================
+       CREATE POST CARD
+    ========================================= */
+
+    function createPostCard(post) {
+
+        const article =
+            document.createElement("article");
+
+        article.className =
+            "blog-card";
+
+
+        const category =
+            document.createElement("span");
+
+        category.className =
+            "blog-card-category";
+
+        category.textContent =
+            post.category ||
+            "From Glowing Paws";
+
+
+        const title =
+            document.createElement("h2");
+
+        title.textContent =
+            post.title_en ||
+            "Untitled story";
+
+
+        const excerpt =
+            document.createElement("p");
+
+        excerpt.className =
+            "blog-card-excerpt";
+
+
+        const bodyText =
+            post.excerpt_en ||
+            post.content_en ||
+            "";
+
+
+        excerpt.textContent =
+            bodyText.length > 180
+                ? bodyText.substring(
+                    0,
+                    180
+                ).trim() + "..."
+                : bodyText;
+
+
+        const footer =
+            document.createElement("div");
+
+        footer.className =
+            "blog-card-footer";
+
+
+        const date =
+            document.createElement("span");
+
+        date.className =
+            "blog-card-date";
+
+        date.textContent =
+            formatDate(
+                post.published_at ||
+                post.created_at ||
+                post.createdAt
+            );
+
+
+        const link =
+            document.createElement("a");
+
+        link.className =
+            "blog-read-more";
+
+        link.textContent =
+            "Read the story →";
+
+
+        /*
+         * IMPORTANT:
+         * The story page lives in this
+         * exact same folder.
+         */
+
+        if (
+            post.slug !== undefined &&
+            post.slug !== null &&
+            post.slug !== ""
+        ) {
+
+            link.href =
+                "/en/blog/content/posts/post.html?slug=" +
+                encodeURIComponent(
+                    post.slug
+                );
+
+        } else {
+
+            link.href = "#";
+
+        }
+
+
+        footer.appendChild(date);
+
+        footer.appendChild(link);
+
+
+        article.appendChild(category);
+
+        article.appendChild(title);
+
+        article.appendChild(excerpt);
+
+        article.appendChild(footer);
+
+
+        return article;
+
+    }
+
+
+    /* =========================================
+       LOAD POSTS
+    ========================================= */
+
+    async function loadPosts() {
+
+        try {
+
+            const response =
+                await fetch(
+                    BLOG_API_URL
+                );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Unable to load blog posts."
+                );
+
+            }
+
+
+            const data =
+                await response.json();
+
+
+            const posts =
+                Array.isArray(data)
+                    ? data
+                    : Array.isArray(data.posts)
+                        ? data.posts
+                        : [];
+
+
+            loadingMessage.remove();
+
+
+            if (
+                posts.length === 0
+            ) {
+
+                const emptyMessage =
+                    document.createElement(
+                        "div"
+                    );
+
+                emptyMessage.className =
+                    "blog-message";
+
+                emptyMessage.textContent =
+                    "There are no stories here just yet. Come back soon — something gentle is growing.";
+
+                postsContainer.appendChild(
+                    emptyMessage
+                );
+
+                return;
+
+            }
+
+
+            posts.forEach(
+                function (post) {
+
+                    const card =
+                        createPostCard(post);
+
+                    postsContainer.appendChild(
+                        card
+                    );
+
+                }
+            );
+
+
+        } catch (error) {
+
+            console.error(
+                "Glowing Paws Blog:",
+                error
+            );
+
+
+            loadingMessage.textContent =
+                "Something went a little quiet while the stories were loading. Please try again soon.";
+
+
+            loadingMessage.classList.add(
+                "error"
+            );
+
+        }
+
+    }
+
+
+    loadPosts();
+
+</script>
+
+</body>
+
+</html>
